@@ -4,7 +4,7 @@ import { QueryClient, useQuery } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaInsetsContext, SafeAreaProvider } from 'react-native-safe-area-context';
@@ -174,6 +174,19 @@ function Navegacion() {
   // así que esto no agrega un request de más. Cubre login fresco (la sesión
   // aparece y la query se habilita) y app reabierta con sesión guardada.
   const haySesion = useHaySesion();
+
+  // Si la sesión se pierde con la app abierta (otro dispositivo entró, el servidor
+  // la cerró), se vuelve a Login. Sin esto la pantalla quedaba en «Falta el token
+  // de acceso» sin salida. El aviso de «sesión reemplazada» lo muestra Login.
+  const hubo = useRef(false);
+  useEffect(() => {
+    if (haySesion) hubo.current = true;
+    else if (hubo.current) {
+      hubo.current = false;
+      router.replace('/login');
+    }
+  }, [haySesion, router]);
+
   const { data: perfil } = useQuery({ queryKey: ['perfil'], queryFn: API.yo, enabled: haySesion });
   useEffect(() => {
     if (perfil?.id) void identificarEnRevenueCat(perfil.id);

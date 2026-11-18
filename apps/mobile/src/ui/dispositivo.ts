@@ -61,6 +61,9 @@ export const ES_DEMO_WEB = Platform.OS === 'web';
  * común y el que menos deja hacer: no abre un segundo lugar por error.
  */
 export function tipoDeDispositivo(): 'TELEFONO' | 'TABLET' {
+  // Demo web: ocupa la plaza de «tablet» para no desplazar la sesión del teléfono
+  // de quien tenga la misma cuenta abierta en su iPhone (pasó el 17/11).
+  if (Platform.OS === 'web') return 'TABLET';
   return Device.deviceType === Device.DeviceType.TABLET ? 'TABLET' : 'TELEFONO';
 }
 
