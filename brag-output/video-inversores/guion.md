@@ -1,24 +1,26 @@
-# GFH — Video para inversores (versión 4: sin voz, 1:50, 16:9)
+# GFH — Video para inversores (versión 5: sin voz, 2:17, 16:9 y 9:16)
 
 Música de fondo leve; todo se lee en pantalla. Cambios del dueño del 2026-11-17 aplicados escena por escena (ver `fotogramas-gfh-inversores-v3.pdf`).
 
 | # | Tiempo | Escena | En pantalla |
 |---|---|---|---|
-| 01 | 0:00–0:05 | La pregunta | ¿Es seguro este fármaco para este paciente, hoy? |
-| 02 | 0:05–0:14 | El problema | Ocho fármacos exigen ochenta y cuatro verificaciones cruzadas (28 + 24 + 8 + 8 + 8 + 8). |
-| 03 | 0:14–0:24 | Cambiar un fármaco | Cambiar un solo fármaco obliga a cruzarlo otra vez contra todo: 7 interacciones, 3 condiciones, alergia, función renal, embarazo, lactancia. |
-| 04 | 0:24–0:31 | GFH las hace todas | 84 verificaciones, <1 s, 11 requieren revisión; se rehacen solas ante cada cambio. |
-| 05 | 0:31–0:42 | Cockpit | Todo el paciente, en una sola pantalla. |
-| 06 | 0:42–0:51 | Ajuste renal | Si sube la creatinina, el ajuste se recalcula. |
-| 07 | 0:51–0:57 | Alternativas | Alternativas evaluadas contra ese paciente; reemplazo registrado. |
-| 08 | 0:57–1:04 | Carga por foto | Cargá todo el tratamiento con una foto. |
-| 09 | 1:04–1:11 | Herramientas | Más de 35 herramientas clínicas (el código tiene 39). |
-| 10 | 1:11–1:24 | Buscador | Búsqueda de Coumadin, ficha completa (restricciones, interacciones, composición) y monografía de warfarina. |
-| 11 | 1:24–1:34 | Vera | Preguntale a Vera y tené la respuesta en segundos; dos preguntas con su fuente. |
-| 12 | 1:34–1:45 | Planes | Gratis y PRO, con lo que incluye cada uno. Sin precios. |
-| 13 | 1:45–1:50 | Cierre | Logo, GFH, Gestión Farmacológica Hospitalaria. |
+| 01 | 0:00–0:06 | La pregunta | ¿Es seguro este fármaco para este paciente, hoy? |
+| 02 | 0:06–0:17 | El problema | Ocho fármacos exigen ochenta y cuatro verificaciones cruzadas (28 + 24 + 8 + 8 + 8 + 8). |
+| 03 | 0:17–0:30 | Cambiar un fármaco | Cambiar un solo fármaco obliga a cruzarlo otra vez contra todo. |
+| 04 | 0:30–0:39 | GFH las hace todas | 84 verificaciones, <1 s, 11 requieren revisión; se rehacen solas ante cada cambio. |
+| 05 | 0:39–0:52 | Cockpit | Todo el paciente, en una sola pantalla. |
+| 06 | 0:52–1:04 | Ajuste renal | Si sube la creatinina, el ajuste se recalcula. |
+| 07 | 1:04–1:11 | Alternativas | Alternativas evaluadas contra ese paciente; reemplazo registrado. |
+| 08 | 1:11–1:20 | Carga por foto | Cargá todo el tratamiento con una foto. |
+| 09 | 1:20–1:29 | Herramientas | Más de 35 herramientas clínicas (el código tiene 39). |
+| 10 | 1:29–1:45 | Buscador | Fármacos y medicamentos comerciales, buscados por su marca; ficha completa de Coumadin (warfarina) y su monografía. |
+| 11 | 1:45–1:58 | Vera | Preguntale a Vera y tené la respuesta en segundos; dos preguntas con su fuente. |
+| 12 | 1:58–2:11 | Planes | Gratis y PRO, con todo lo que incluye cada uno. Sin precios. |
+| 13 | 2:11–2:17 | Cierre | Logo, GFH, Gestión Farmacológica Hospitalaria. |
 
-La versión reel (`../video-inversores-reel/`, 1:39) no incluye la escena de planes.
+Cambios de la versión 5: todo el video va un 25 % más lento para leer con calma; el reel vuelve a tener los planes; se quitó la mención a Uruguay para no acotar la app a un país.
+
+La versión reel (`../video-inversores-reel/`) tiene las mismas escenas en 9:16.
 
 Eliminadas: dato faltante, "ninguna decisión sale de IA", catálogo de hoy.
 

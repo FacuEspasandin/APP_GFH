@@ -207,7 +207,33 @@
       .typing { display: inline-flex; gap: 6px; background: #fff; border-radius: 18px; padding: 14px 18px; margin-bottom: 12px; }
       .typing i { width: 9px; height: 9px; border-radius: 50%; background: #8ca39a; }
 
+      /* Ficha de fármaco */
+      .fh { padding: 18px 20px; margin-bottom: 12px; }
+      .fh .nm { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+      .fh .ds { font-size: 15px; color: #5c6b64; margin-top: 2px; }
+      .fh .pa { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #005228; background: #e6efea; border-radius: 12px; padding: 4px 10px; }
+      .fh .atc { margin-top: 12px; padding-top: 10px; border-top: 1.5px solid #dde5e0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5c6b64; }
+      .fh .atc span { font-family: "Plex", monospace; font-size: 13px; letter-spacing: 0; color: #122a23; background: #f3f6f3; border-radius: 8px; padding: 3px 8px; margin-left: 6px; }
+      .alertp { display: flex; gap: 10px; align-items: flex-start; background: #fee7e7; border-left: 5px solid #ef4444; border-radius: 14px; padding: 11px 13px; margin: 4px 0 12px; }
+      .alertp b { display: block; font-size: 15px; color: #991b1b; }
+      .alertp span { display: block; font-size: 13px; color: #7f1d1d; margin-top: 2px; }
+      .sect2 { font-size: 17px; font-weight: 800; margin: 4px 2px 9px; }
+      .rc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .rc > div { background: #fff; border-radius: 16px; padding: 12px 8px; text-align: center; box-shadow: 0 4px 12px rgba(18, 42, 35, 0.06); }
+      .rc i { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 6px; }
+      .rc small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5c6b64; }
+      .rc b { display: block; font-size: 15px; margin-top: 2px; }
+      .irow { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
+      .irow tt { font-family: "Plex", monospace; font-weight: 600; color: #ea580c; background: #f3f6f3; border-radius: 8px; padding: 2px 8px; }
+      .comp { padding: 11px 14px; }
+      .comp b { display: block; font-size: 16px; }
+      .comp span { font-size: 13px; color: #5c6b64; }
+      .msec { display: flex; align-items: center; gap: 11px; padding: 10px 12px; margin-bottom: 7px; }
+      .msec i { width: 28px; height: 28px; border-radius: 8px; background: #e6efea; flex: none; }
+      .msec b { display: block; font-size: 15px; }
+      .msec span { display: block; font-size: 12.5px; color: #5c6b64; }
       /* ===== Reel 9:16 ===== */
+      #ph10 { top: 930px; }
       .stmt { left: 80px; right: 80px; }
       .big { font-size: 118px; }
       .mid { font-size: 92px; }
@@ -249,37 +275,12 @@
       /* cierre */
       .tagl { font-size: 52px; line-height: 1.25; padding: 0 60px; }
 
-      /* Ficha de fármaco */
-      .fh { padding: 18px 20px; margin-bottom: 12px; }
-      .fh .nm { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-      .fh .ds { font-size: 15px; color: #5c6b64; margin-top: 2px; }
-      .fh .pa { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #005228; background: #e6efea; border-radius: 12px; padding: 4px 10px; }
-      .fh .atc { margin-top: 12px; padding-top: 10px; border-top: 1.5px solid #dde5e0; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #5c6b64; }
-      .fh .atc span { font-family: "Plex", monospace; font-size: 13px; letter-spacing: 0; color: #122a23; background: #f3f6f3; border-radius: 8px; padding: 3px 8px; margin-left: 6px; }
-      .alertp { display: flex; gap: 10px; align-items: flex-start; background: #fee7e7; border-left: 5px solid #ef4444; border-radius: 14px; padding: 11px 13px; margin: 4px 0 12px; }
-      .alertp b { display: block; font-size: 15px; color: #991b1b; }
-      .alertp span { display: block; font-size: 13px; color: #7f1d1d; margin-top: 2px; }
-      .sect2 { font-size: 17px; font-weight: 800; margin: 4px 2px 9px; }
-      .rc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-      .rc > div { background: #fff; border-radius: 16px; padding: 12px 8px; text-align: center; box-shadow: 0 4px 12px rgba(18, 42, 35, 0.06); }
-      .rc i { display: block; width: 14px; height: 14px; border-radius: 50%; margin: 0 auto 6px; }
-      .rc small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5c6b64; }
-      .rc b { display: block; font-size: 15px; margin-top: 2px; }
-      .irow { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 12px; font-size: 16px; font-weight: 600; }
-      .irow tt { font-family: "Plex", monospace; font-weight: 600; color: #ea580c; background: #f3f6f3; border-radius: 8px; padding: 2px 8px; }
-      .comp { padding: 11px 14px; }
-      .comp b { display: block; font-size: 16px; }
-      .comp span { font-size: 13px; color: #5c6b64; }
-      .msec { display: flex; align-items: center; gap: 11px; padding: 10px 12px; margin-bottom: 7px; }
-      .msec i { width: 28px; height: 28px; border-radius: 8px; background: #e6efea; flex: none; }
-      .msec b { display: block; font-size: 15px; }
-      .msec span { display: block; font-size: 12.5px; color: #5c6b64; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="99" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="137.5" data-width="1080" data-height="1920">
       <!-- 01: la pregunta -->
-      <section id="s1" class="clip dark" data-start="0" data-duration="5.2" data-track-index="0">
+      <section id="s1" class="clip dark" data-start="0" data-duration="6.5" data-track-index="0">
         <div class="stmt">
           <div class="eyebrow">Frente a cada paciente</div>
           <div class="big">¿Es seguro este fármaco</div>
@@ -288,7 +289,7 @@
       </section>
 
       <!-- 02: el problema -->
-      <section id="s2" class="clip dark later" data-start="5" data-duration="9.2" data-track-index="1">
+      <section id="s2" class="clip dark later" data-start="6.25" data-duration="11.5" data-track-index="1">
         <div class="hl" style="width: 880px">
           <div class="eyebrow">El problema</div>
           <h2>Ocho fármacos exigen <em style="font-style: normal; color: #4fd1a5">ochenta y cuatro</em> verificaciones cruzadas.</h2>
@@ -306,7 +307,7 @@
       </section>
 
       <!-- 03: cambiar un fármaco -->
-      <section id="s3" class="clip dark later" data-start="14" data-duration="10.2" data-track-index="0">
+      <section id="s3" class="clip dark later" data-start="17.5" data-duration="12.75" data-track-index="0">
         <div class="hl" style="width: 820px">
           <div class="eyebrow">Y cada cambio lo empieza de nuevo</div>
           <h2>Cambiar un solo fármaco obliga a cruzarlo otra vez contra todo.</h2>
@@ -320,7 +321,7 @@
       </section>
 
       <!-- 04: GFH las hace -->
-      <section id="s4" class="clip dark later" data-start="24" data-duration="7.2" data-track-index="1">
+      <section id="s4" class="clip dark later" data-start="30" data-duration="9" data-track-index="1">
         <div class="hl" style="width: 860px">
           <div class="eyebrow">GFH · Gestión Farmacológica Hospitalaria</div>
           <h2>GFH las hace todas, <em style="font-style: normal; color: #4fd1a5">en menos de un segundo</em>.</h2>
@@ -331,7 +332,7 @@
       </section>
 
       <!-- 05: cockpit -->
-      <section id="s5" class="clip paper later" data-start="31" data-duration="11.2" data-track-index="0">
+      <section id="s5" class="clip paper later" data-start="38.75" data-duration="14" data-track-index="0">
         <div class="hl">
           <div class="eyebrow">Cockpit del paciente</div>
           <h2 id="h5c">Todo el paciente, en una sola pantalla.</h2>
@@ -369,7 +370,7 @@
       </section>
 
       <!-- 06: ajuste renal -->
-      <section id="s6" class="clip paper later" data-start="42" data-duration="9.2" data-track-index="1">
+      <section id="s6" class="clip paper later" data-start="52.5" data-duration="11.5" data-track-index="1">
         <div class="hl" style="width: 820px">
           <div class="eyebrow">Recalculado en el momento</div>
           <h2 id="h6r">Si sube la creatinina, el ajuste se recalcula.</h2>
@@ -395,7 +396,7 @@
       </section>
 
       <!-- 07: alternativas -->
-      <section id="s7" class="clip paper later" data-start="51" data-duration="6.4" data-track-index="0">
+      <section id="s7" class="clip paper later" data-start="63.75" data-duration="8" data-track-index="0">
         <div class="hl">
           <div class="eyebrow">Criterio clínico</div>
           <h2 id="h7">Alternativas evaluadas contra ese paciente.</h2>
@@ -415,7 +416,7 @@
       </section>
 
       <!-- 08: carga por foto -->
-      <section id="s8" class="clip paper later" data-start="57" data-duration="7.2" data-track-index="1">
+      <section id="s8" class="clip paper later" data-start="71.25" data-duration="9" data-track-index="1">
         <div class="hl"><div class="eyebrow">Ayuda en la consulta</div><h2>Cargá todo el tratamiento con una foto.</h2><p>Fotografiás el listado de medicación, GFH propone cada fármaco con su pauta y vos solo confirmás.</p></div>
         <div class="phone" id="ph8">
           <div class="screen" data-layout-ignore>
@@ -435,7 +436,7 @@
       </section>
 
       <!-- 09: herramientas -->
-      <section id="s9" class="clip paper later" data-start="64" data-duration="7.2" data-track-index="0">
+      <section id="s9" class="clip paper later" data-start="80" data-duration="9" data-track-index="0">
         <div class="hl" style="width: 760px"><div class="eyebrow">Incluidas, sin crear un paciente</div><h2>Más de 35 herramientas clínicas.</h2><p>Calculadoras y escalas de uso diario, junto a las verificaciones de interacciones, condiciones y ajuste por fármaco.</p></div>
         <div class="gridtools" id="gt">
           <span class="k">Interacción fármaco-fármaco</span><span class="k">Condición y alergia</span><span class="k">Ajuste renal por fármaco</span><span class="k">Ajuste hepático por fármaco</span>
@@ -444,8 +445,8 @@
       </section>
 
       <!-- 10: buscador -->
-      <section id="s10" class="clip paper later" data-start="71" data-duration="13.2" data-track-index="1">
-        <div class="hl"><div class="eyebrow">Buscador</div><h2>Todos los fármacos y medicamentos comerciales del Uruguay.</h2><p>Cada ficha trae sus restricciones, sus interacciones y la monografía completa.</p></div>
+      <section id="s10" class="clip paper later" data-start="88.75" data-duration="16.5" data-track-index="1">
+        <div class="hl"><div class="eyebrow">Buscador</div><h2>Fármacos y medicamentos comerciales, buscados por su marca.</h2><p>Cada ficha trae sus restricciones, sus interacciones y la monografía completa.</p></div>
         <div class="phone" id="ph10">
           <div class="screen" data-layout-ignore>
             <div class="layer" id="lyA">
@@ -484,7 +485,7 @@
       </section>
 
       <!-- 11: Vera -->
-      <section id="s13" class="clip paper later" data-start="84" data-duration="10.2" data-track-index="0">
+      <section id="s13" class="clip paper later" data-start="105" data-duration="12.75" data-track-index="0">
         <div class="hl"><div class="eyebrow">Vera · asistente</div><h2>Preguntale a Vera y tené la respuesta en segundos.</h2><p>Responde sobre interacciones, ajustes y fichas técnicas apoyándose en la base de GFH, y muestra de dónde sale cada dato.</p></div>
         <div class="phone" id="ph13">
           <div class="screen" data-layout-ignore>
@@ -500,8 +501,17 @@
         </div>
       </section>
 
+      <!-- 12: planes -->
+      <section id="s11" class="clip paper later" data-start="117.5" data-duration="14" data-track-index="0">
+        <div class="s9top"><div class="eyebrow">Modelo de negocio</div><h2>Dos planes.</h2></div>
+        <div class="plans">
+          <div class="plan" id="pl1"><div class="k">Gratis</div><h3>Para conocer el criterio</h3><ul><li>Las herramientas clínicas, sin límite</li><li>El buscador y la ficha de cada fármaco</li><li>Un paciente con su cockpit completo</li></ul></div>
+          <div class="plan pro" id="pl2"><div class="k">PRO · suscripción</div><h3>Para la práctica diaria</h3><ul><li>Pacientes sin límite, organizados en grupos</li><li>Verificaciones rehechas ante cada cambio</li><li>Alternativas evaluadas y reemplazo registrado</li><li>Carga del tratamiento desde una foto</li><li>Historial completo de cada paciente</li><li>Cockpit disponible sin señal</li></ul></div>
+        </div>
+      </section>
+
       <!-- 13: cierre -->
-      <section id="s12" class="clip dark later" data-start="94" data-duration="5" data-track-index="1">
+      <section id="s12" class="clip dark later" data-start="131.25" data-duration="6.25" data-track-index="1">
         <div class="lock">
           <div class="logo" id="lgE">G</div>
           <div class="brand">GFH</div>
@@ -510,7 +520,7 @@
       </section>
 
       <!-- Música de fondo, sin voz -->
-      <audio id="music" data-start="0" data-duration="99" data-track-index="5" data-volume="0.32" data-fade-in="1" data-fade-out="3" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"></audio>
+      <audio id="music" data-start="0" data-duration="137.5" data-track-index="5" data-volume="0.32" data-fade-in="1" data-fade-out="3" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3"></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
@@ -527,47 +537,47 @@
       const rowIn = (sel, t) => tl.fromTo(sel, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.3, ease: out }, t);
 
       // 01 — the question is on screen from frame 0
-      tl.to("#s1", { opacity: 0, duration: 0.3 }, 4.9);
+      tl.to("#s1", { opacity: 0, duration: 0.3 }, 6.12);
 
       // 02 — 84 cross-checks
-      scene("#s2", 5.0, 13.9);
+      scene("#s2", 6.25, 17.38);
       const sums = [28, 52, 60, 68, 76, 84];
       const acc = { v: 0 };
       ["#k1", "#k2", "#k3", "#k4", "#k5", "#k6"].forEach((s, i) => {
-        const t = 6.0 + i * 0.55;
+        const t = 7.5 + i * 0.69;
         rowIn(s, t);
         tl.to(acc, { v: sums[i], duration: 0.35, onUpdate: () => { $("totn").textContent = Math.round(acc.v); } }, t);
       });
-      up("#p2", 9.8, 0.5, 30);
+      up("#p2", 12.25, 0.5, 30);
 
       // 03 — one changed drug re-crosses everything
-      scene("#s3", 14.0, 23.9);
-      tl.fromTo(".nd", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: out, stagger: 0.06 }, 14.3);
-      tl.to("#nd6", { scale: 1.15, duration: 0.25 }, 16.6);
-      tl.call(() => { $("nd6").textContent = "Ibuprofeno"; $("nd6").className = "nd new"; }, null, 16.85);
-      tl.call(() => { $("nd6").textContent = "Paracetamol"; $("nd6").className = "nd"; }, null, 16.84);
-      tl.to("#nd6", { scale: 1, duration: 0.3, ease: pop }, 16.9);
-      tl.to("#ln0", { opacity: 0.9, duration: 0.25 }, 17.40);tl.to("#ln1", { opacity: 0.9, duration: 0.25 }, 17.62);tl.to("#ln2", { opacity: 0.9, duration: 0.25 }, 17.84);tl.to("#ln3", { opacity: 0.9, duration: 0.25 }, 18.06);tl.to("#ln4", { opacity: 0.9, duration: 0.25 }, 18.28);tl.to("#ln5", { opacity: 0.9, duration: 0.25 }, 18.50);tl.to("#ln7", { opacity: 0.9, duration: 0.25 }, 18.72);
-      ["#ch1", "#ch2", "#ch3", "#ch4", "#ch5", "#ch6"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 19.4 + i * 0.3));
+      scene("#s3", 17.5, 29.88);
+      tl.fromTo(".nd", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: out, stagger: 0.06 }, 17.88);
+      tl.to("#nd6", { scale: 1.15, duration: 0.25 }, 20.75);
+      tl.call(() => { $("nd6").textContent = "Ibuprofeno"; $("nd6").className = "nd new"; }, null, 21.06);
+      tl.call(() => { $("nd6").textContent = "Paracetamol"; $("nd6").className = "nd"; }, null, 21.05);
+      tl.to("#nd6", { scale: 1, duration: 0.3, ease: pop }, 21.12);
+      tl.to("#ln0", { opacity: 0.9, duration: 0.25 }, 21.75);tl.to("#ln1", { opacity: 0.9, duration: 0.25 }, 22.03);tl.to("#ln2", { opacity: 0.9, duration: 0.25 }, 22.3);tl.to("#ln3", { opacity: 0.9, duration: 0.25 }, 22.57);tl.to("#ln4", { opacity: 0.9, duration: 0.25 }, 22.85);tl.to("#ln5", { opacity: 0.9, duration: 0.25 }, 23.12);tl.to("#ln7", { opacity: 0.9, duration: 0.25 }, 23.4);
+      ["#ch1", "#ch2", "#ch3", "#ch4", "#ch5", "#ch6"].forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 24.25 + i * 0.38));
 
       // 04 — GFH runs all 84 in under a second
-      scene("#s4", 24.0, 30.9);
-      tl.to("#cells .cell i", { opacity: 1, duration: 0.08, stagger: 0.009 }, 25.0);
-      up("#res4", 26.0, 0.5, 30);
-      up("#p4", 25.4, 0.5, 30);
+      scene("#s4", 30, 38.62);
+      tl.to("#cells .cell i", { opacity: 1, duration: 0.08, stagger: 0.009 }, 31.25);
+      up("#res4", 32.5, 0.5, 30);
+      up("#p4", 31.75, 0.5, 30);
 
       // 05 — cockpit
-      scene("#s5", 31.0, 41.9);
-      phoneIn("#ph5", 31.2);
-      rowIn("#f1", 32.4);
-      rowIn("#f2", 32.8);
-      tl.to("#sc5", { y: -330, duration: 0.9, ease: "power2.inOut" }, 35.0);
-      ["#c1", "#c2", "#c3", "#c4"].forEach((s, i) => tl.fromTo(s, { opacity: 0.25, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: pop }, 35.8 + i * 0.3));
-      tl.to("#sc5", { y: -720, duration: 1.0, ease: "power2.inOut" }, 38.3);
+      scene("#s5", 38.75, 52.38);
+      phoneIn("#ph5", 39);
+      rowIn("#f1", 40.5);
+      rowIn("#f2", 41);
+      tl.to("#sc5", { y: -330, duration: 0.9, ease: "power2.inOut" }, 43.75);
+      ["#c1", "#c2", "#c3", "#c4"].forEach((s, i) => tl.fromTo(s, { opacity: 0.25, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.3, ease: pop }, 44.75 + i * 0.38));
+      tl.to("#sc5", { y: -720, duration: 1.0, ease: "power2.inOut" }, 47.88);
 
       // 06 — renal recalculation
-      scene("#s6", 42.0, 50.9);
-      up("#dm", 42.3, 0.6, 60);
+      scene("#s6", 52.5, 63.62);
+      up("#dm", 52.88, 0.6, 60);
       const cr = { v: 0.8 };
       const kdigo = (v) => (v >= 90 ? "G1" : v >= 60 ? "G2" : v >= 45 ? "G3a" : v >= 30 ? "G3b" : v >= 15 ? "G4" : "G5");
       const paint = () => {
@@ -584,56 +594,61 @@
         $("tf").style.width = px + "px";
       };
       paint();
-      tl.to(cr, { v: 1.6, duration: 3.0, ease: "power1.inOut", onUpdate: paint }, 44.0);
+      tl.to(cr, { v: 1.6, duration: 3.0, ease: "power1.inOut", onUpdate: paint }, 55);
 
       // 07 — alternatives
-      scene("#s7", 51.0, 57.1);
-      phoneIn("#ph7", 51.2);
-      ["#a1", "#a2", "#a3"].forEach((s, i) => rowIn(s, 52.0 + i * 0.4));
+      scene("#s7", 63.75, 71.38);
+      phoneIn("#ph7", 64);
+      ["#a1", "#a2", "#a3"].forEach((s, i) => rowIn(s, 65 + i * 0.5));
 
       // 08 — photo load
-      scene("#s8", 57.0, 63.9);
-      phoneIn("#ph8", 57.2);
-      tl.fromTo("#pic", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: out }, 58.0);
-      ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => rowIn(s, 59.0 + i * 0.35));
+      scene("#s8", 71.25, 79.88);
+      phoneIn("#ph8", 71.5);
+      tl.fromTo("#pic", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: out }, 72.5);
+      ["#l1", "#l2", "#l3", "#l4"].forEach((s, i) => rowIn(s, 73.75 + i * 0.44));
 
       // 09 — tools
-      scene("#s9", 64.0, 70.9);
-      tl.fromTo("#gt span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: out, stagger: 0.06 }, 64.5);
+      scene("#s9", 80, 88.62);
+      tl.fromTo("#gt span", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: out, stagger: 0.06 }, 80.62);
 
       // 10 — search: type a brand, open its sheet, then the monograph
-      scene("#s10", 71.0, 83.9);
-      phoneIn("#ph10", 71.2);
+      scene("#s10", 88.75, 104.88);
+      phoneIn("#ph10", 89);
       const q = { n: 0 };
       const word = "Coumadin";
-      tl.to(q, { n: word.length, duration: 0.8, ease: "none", onUpdate: () => { const k = Math.round(q.n); $("q").textContent = k ? word.slice(0, k) : "Buscar por marca o principio activo"; $("q").style.color = k ? "#122a23" : "#5c6b64"; } }, 72.2);
-      rowIn("#rs1", 73.1);
-      rowIn("#rs2", 73.4);
-      tl.to("#lyA", { opacity: 0, duration: 0.3 }, 74.5);
-      tl.fromTo("#lyB", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: out }, 74.7);
-      tl.fromTo("#al", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: out }, 75.3);
-      tl.fromTo(".rcx", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: pop, stagger: 0.12 }, 75.7);
-      tl.fromTo("#ir", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: out }, 76.4);
-      tl.to("#lyB2", { y: -150, duration: 0.8, ease: "power2.inOut" }, 77.6);
-      tl.to("#lyB", { opacity: 0, duration: 0.3 }, 79.6);
-      tl.fromTo("#lyC", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: out }, 79.8);
-      tl.fromTo("#lyC .ms", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.25, ease: out, stagger: 0.1 }, 80.2);
+      tl.to(q, { n: word.length, duration: 0.8, ease: "none", onUpdate: () => { const k = Math.round(q.n); $("q").textContent = k ? word.slice(0, k) : "Buscar por marca o principio activo"; $("q").style.color = k ? "#122a23" : "#5c6b64"; } }, 90.25);
+      rowIn("#rs1", 91.38);
+      rowIn("#rs2", 91.75);
+      tl.to("#lyA", { opacity: 0, duration: 0.3 }, 93.12);
+      tl.fromTo("#lyB", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: out }, 93.38);
+      tl.fromTo("#al", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: out }, 94.12);
+      tl.fromTo(".rcx", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: pop, stagger: 0.12 }, 94.62);
+      tl.fromTo("#ir", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.3, ease: out }, 95.5);
+      tl.to("#lyB2", { y: -150, duration: 0.8, ease: "power2.inOut" }, 97);
+      tl.to("#lyB", { opacity: 0, duration: 0.3 }, 99.5);
+      tl.fromTo("#lyC", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: out }, 99.75);
+      tl.fromTo("#lyC .ms", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.25, ease: out, stagger: 0.1 }, 100.25);
 
       // 11 — Vera: ask, get a sourced answer
-      scene("#s13", 84, 93.9);
-      phoneIn("#ph13", 84.2);
-      tl.fromTo("#vq1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 85.2);
-      tl.fromTo("#vt1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 85.7);
-      tl.to("#vt1 i", { y: -6, duration: 0.2, yoyo: true, repeat: 3, stagger: 0.1 }, 85.8);
-      tl.to("#vt1", { opacity: 0, duration: 0.2 }, 86.8);
-      tl.fromTo("#va1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: out }, 86.9);
-      tl.fromTo("#vq2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 89.6);
-      tl.fromTo("#va2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: out }, 90.6);
+      scene("#s13", 105, 117.38);
+      phoneIn("#ph13", 105.25);
+      tl.fromTo("#vq1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 106.5);
+      tl.fromTo("#vt1", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 107.12);
+      tl.to("#vt1 i", { y: -6, duration: 0.2, yoyo: true, repeat: 3, stagger: 0.1 }, 107.25);
+      tl.to("#vt1", { opacity: 0, duration: 0.2 }, 108.5);
+      tl.fromTo("#va1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: out }, 108.62);
+      tl.fromTo("#vq2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: out }, 112);
+      tl.fromTo("#va2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: out }, 113.25);
+
+      // 12 — plans
+      scene("#s11", 117.5, 131.12);
+      up("#pl1", 118.25, 0.45, 40);
+      up("#pl2", 119.5, 0.45, 40);
 
       // 13 — outro
-      scene("#s12", 94, null);
-      tl.fromTo("#lgE", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: pop }, 94.2);
-      tl.to({}, { duration: 0.01 }, 98.99);
+      scene("#s12", 131.25, null);
+      tl.fromTo("#lgE", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: pop }, 131.5);
+      tl.to({}, { duration: 0.01 }, 137.49);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
