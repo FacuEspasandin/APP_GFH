@@ -14,6 +14,7 @@ import { AvisoPeligro, Boton, Chip, Estado, Eyebrow, Pantalla } from '@/ui/kit';
 import { Pestanas } from '@/ui/pestanas';
 import { useRefrescar } from '@/ui/refrescar';
 import { ResultadoConsulta } from '@/ui/resultado-consulta';
+import { Menciones } from '@/ui/menciones';
 import { SelloSeccion } from '@/ui/monografia';
 import { GrillaRestricciones } from '@/ui/restricciones';
 import { Superficie, SuperficieTocable } from '@/ui/superficie';
@@ -118,6 +119,8 @@ export default function FichaFarmaco() {
                     {/* El contador va debajo de las cinco puertas que lo gastan, no
                         arriba de la pantalla: es lo que se lee antes de tocar una. */}
                     {textoContador ? <Contador texto={textoContador} agotado={sinCupo} /> : null}
+
+                    <Menciones menciones={data.menciones} combinado={data.principiosActivos.length > 1} />
 
                     <Composicion f={data} />
                   </>

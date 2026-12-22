@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 
 import { api } from '@/api/cliente';
 import type { AlertaFicha, ClaveRestriccion, Restriccion, TablaRenalFicha } from '@/dominio/restricciones';
-import type { SeccionMonografia, SeveridadInteraccion } from '@gfh/shared-types';
+import type { Mencion, SeccionMonografia, SeveridadInteraccion } from '@gfh/shared-types';
 
 /**
  * La ficha de un producto del catálogo. Libre para cualquiera.
@@ -50,6 +50,9 @@ export interface Ficha {
    * fármaco no tiene interacciones cuando lo que pasa es que no las cargamos.
    */
   monografias: Array<{ principioActivo: string; secciones: SeccionMonografia[] }>;
+  /** Frases textuales sobre alcohol y controles. Opcional: un backend anterior
+   *  o con la función apagada no las manda. */
+  menciones?: Array<{ principioActivo: string; alcohol: Mencion[]; controles: Mencion[] }>;
 }
 
 export function useFicha(id: string | undefined) {

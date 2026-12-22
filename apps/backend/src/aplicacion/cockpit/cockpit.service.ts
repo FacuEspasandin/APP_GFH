@@ -5,14 +5,17 @@ import {
   compararHallazgos,
   evaluarCockpit,
   type CambiosSimulados,
+  type ContextoCockpit,
   type RespuestaCockpit,
 } from '@gfh/motor-clinico';
+import { temasDe, type TemaMencion } from '@gfh/shared-types';
 import { CatalogoInteraccionesService } from '../../infraestructura/catalogo/catalogo-interacciones.service';
 import { PrismaService } from '../../infraestructura/prisma/prisma.service';
 import {
   ProductoInexistente,
   RepositorioCockpitPrisma,
 } from '../../infraestructura/repositorios/repositorio-cockpit-prisma';
+import { mencionesActivas } from '../catalogo/menciones';
 import { tratamientoCambio } from '../tratamiento/tratamiento-cambio';
 import { persistirInteracciones } from './persistir-interacciones';
 
@@ -40,7 +43,7 @@ export class CockpitService {
     this.repositorio = new RepositorioCockpitPrisma(prisma);
   }
 
-  async evaluar(medicoId: string, pacienteId: string): Promise<RespuestaCockpit> {
+  async evaluar(medicoId: string, pacienteId: string) {
     const contexto = await this.repositorio.cargarContexto(medicoId, pacienteId);
     if (!contexto) {
       // Mismo resultado si el paciente no existe o es de otro médico:
@@ -53,9 +56,39 @@ export class CockpitService {
     // Persistir es lo que le da memoria al flag `vista`: sin esto, cada
     // apertura del cockpit vuelve a anunciar como nuevas interacciones que el
     // médico ya revisó. Es idempotente y nunca toca `vista`.
-    await persistirInteracciones(this.prisma, medicoId, pacienteId, resultado.interaccionesDetectadas);
+    const [, marcas] = await Promise.all([
+      persistirInteracciones(this.prisma, medicoId, pacienteId, resultado.interaccionesDetectadas),
+      this.marcasDeMencion(contexto),
+    ]);
 
-    return armarRespuestaCockpit(contexto, resultado);
+    const respuesta: RespuestaCockpit = armarRespuestaCockpit(contexto, resultado);
+    return {
+      ...respuesta,
+      prescripciones: respuesta.prescripciones.map((p) => ({ ...p, ...marcas.get(p.id) })),
+    };
+  }
+
+  /**
+   * Qué fármacos tienen frases sobre alcohol o controles en su ficha. No es un
+   * hallazgo: no tiene severidad y no pasa por el motor.
+   */
+  private async marcasDeMencion(contexto: ContextoCockpit) {
+    const marcas = new Map<string, { temas: TemaMencion[]; productoComercialId: string }>();
+    if (!mencionesActivas()) return marcas;
+
+    const ids = contexto.prescripciones.flatMap((p) => p.componentes.map((c) => c.principioActivoId));
+    const monografias = await this.prisma.monografiaFarmaco.findMany({
+      where: { principioActivoId: { in: ids } },
+    });
+    const porPa = new Map(monografias.map((m) => [m.principioActivoId, m]));
+
+    for (const p of contexto.prescripciones) {
+      const temas = temasDe(p.componentes.map((c) => porPa.get(c.principioActivoId)));
+      if (temas.length > 0 && p.productoComercialId) {
+        marcas.set(p.id, { temas, productoComercialId: p.productoComercialId });
+      }
+    }
+    return marcas;
   }
 
   /**

@@ -35,6 +35,7 @@ import {
   viaLegible,
   type CategoriaHallazgo,
   type RangoGravedad,
+  TITULO_TEMA,
 } from '@gfh/shared-types';
 import { useColores } from '@/ui/tema';
 
@@ -61,6 +62,7 @@ export default function Hallazgos() {
   const id = params.id;
   const vista = vistaDesdeParams(params);
   const router = useRouter();
+  const colores = useColores();
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ['cockpit', id],
@@ -206,6 +208,18 @@ export default function Hallazgos() {
               </Boton>
             </View>
           </View>
+          {prescripcionActual.temas?.length ? (
+            <Pressable
+              onPress={() => router.push(`/farmaco/${prescripcionActual.productoComercialId}` as never)}
+              accessibilityRole="button"
+              className="mt-3 min-h-11 flex-row items-center justify-between border-t border-line pt-2.5"
+            >
+              <Text className="text-meta font-medio text-primary">
+                Ver en la ficha: {prescripcionActual.temas.map((t) => TITULO_TEMA[t].toLowerCase()).join(' y ')}
+              </Text>
+              <Icono nombre="chevron" tamano={15} color={colores.tenue} />
+            </Pressable>
+          ) : null}
         </Superficie>
       ) : null}
 

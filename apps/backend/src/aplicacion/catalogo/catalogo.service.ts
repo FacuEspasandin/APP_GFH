@@ -8,6 +8,7 @@ import {
 } from '@gfh/motor-clinico';
  import { CatalogoInteraccionesService } from '../../infraestructura/catalogo/catalogo-interacciones.service';
  import { PrismaService } from '../../infraestructura/prisma/prisma.service';
+ import { mencionesActivas, mencionesPorComponente } from './menciones';
 
 /**
  * Lecturas del catálogo clínico. Sin `medicoId`: es compartido y sin dueño.
@@ -231,6 +232,8 @@ export class CatalogoService {
        * la suya y el médico elige cuál abrir.
        */
       monografias: monografiasDe(pas),
+      /** Frases textuales sobre alcohol y controles. Libre, como el resto del texto. */
+      menciones: mencionesActivas() ? mencionesPorComponente(pas) : [],
       // Los chips salen de CUALQUIER componente que tenga tabla.
       tieneAjusteRenal: pas.some((pa) => pa.tieneAjusteRenal),
       tieneAjusteHepatico: pas.some((pa) => pa.tieneAjusteHepatico),

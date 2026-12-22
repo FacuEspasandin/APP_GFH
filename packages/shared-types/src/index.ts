@@ -12,6 +12,7 @@ export * from './lipidos';
 export * from './meta-ldl-cardiovascular';
 export * from './molde';
 export * from './monografia';
+export * from './menciones';
 export * from './orden-tratamiento';
 export * from './rangos';
 export * from './restricciones-ficha';

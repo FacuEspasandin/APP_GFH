@@ -9,6 +9,8 @@
  * TypeScript no puede avisar de un campo que nadie declaró.
  */
 
+import type { TemaMencion } from '@gfh/shared-types';
+
 export interface FilaPaciente {
   id: string;
   nombre: string;
@@ -76,6 +78,9 @@ export interface PrescripcionCockpit {
   /** Peor rango que toca al fármaco. `null` = sin hallazgos, no es lo mismo que 3. */
   espina: 0 | 1 | 2 | 3 | null;
   conteoHallazgos: number;
+  /** Temas que menciona la ficha del fármaco. Sin severidad; ausente si no hay. */
+  temas?: TemaMencion[];
+  productoComercialId?: string;
 }
 
 export type CategoriaHallazgo = 'INTERACCION' | 'CONDICION' | 'AJUSTE_RENAL' | 'AJUSTE_HEPATICO';

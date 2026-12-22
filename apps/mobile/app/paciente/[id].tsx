@@ -41,6 +41,7 @@ import {
   colorEspina,
   COLOR_SEVERIDAD,
   RANGO_ETIQUETA,
+  TITULO_TEMA,
   type RangoGravedad,
 } from '@gfh/shared-types';
 import { useColores } from '@/ui/tema';
@@ -700,11 +701,13 @@ function FilaTratamiento({
       // Sin verificar por completo, sin hallazgos NO es «verde»: la franja verde
       // diría «evaluado y seguro» (regla 5), así que va en neutro.
       franja={sinVerificar ? COLOR_SEVERIDAD.neutro : colorEspina(rango)}
-      accesibilidad={
-        sinVerificar
-          ? `${prescripcion.nombre}, sin verificar por completo`
-          : `${prescripcion.nombre}, ${prescripcion.conteoHallazgos} hallazgos`
-      }
+      accesibilidad={`${prescripcion.nombre}, ${
+        sinVerificar ? 'sin verificar por completo' : `${prescripcion.conteoHallazgos} hallazgos`
+      }${
+        prescripcion.temas?.length
+          ? `. La ficha menciona ${prescripcion.temas.map((t) => TITULO_TEMA[t].toLowerCase()).join(' y ')}`
+          : ''
+      }`}
     >
       <View className="flex-1 flex-row items-center px-3.5 py-3.5">
         <View className="flex-1">
@@ -721,6 +724,17 @@ function FilaTratamiento({
               <Text className="font-fuerte text-eyebrow uppercase tracking-wider text-ink-suave">
                 No se verifica
               </Text>
+            </View>
+          ) : null}
+          {/* Delineadas y sin color: dicen que la ficha habla del tema, no que
+              haya un riesgo para este paciente. */}
+          {prescripcion.temas?.length ? (
+            <View className="mt-1.5 flex-row flex-wrap gap-1.5">
+              {prescripcion.temas.map((t) => (
+                <View key={t} className="rounded-chip border border-line px-2 py-0.5">
+                  <Text className="text-eyebrow font-medio text-ink-suave">{TITULO_TEMA[t]}</Text>
+                </View>
+              ))}
             </View>
           ) : null}
         </View>

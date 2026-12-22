@@ -267,7 +267,7 @@ El corazón de la app. Corre las cinco verificaciones y devuelve:
 - `paciente` — edad, sexo, Clcr con su origen, grado KDIGO, clase Child-Pugh, semana de gestación, lactancia
 - `hallazgos[]` — cada uno con `categoria` (`INTERACCION`, `CONDICION`, `AJUSTE_RENAL`, `AJUSTE_HEPATICO`), `rango` (0 contraindicado … 3 informativo), texto y `prescripcionIds`
 - `avisos[]` — ausencias de dato, no hallazgos: `SIN_CLCR`, `SIN_CHILD_PUGH`, `SIN_TABLA_HEPATICA`, `SIN_SEMANA_GESTACION`, `FARMACO_LIBRE_CLCR_BAJO`
-- `prescripciones[]` — con `espina` (peor rango que lo toca, `null` si ninguno) y `conteoHallazgos`, **ya ordenadas**: gravedad primero, cantidad para desempatar, los fármacos libres al final
+- `prescripciones[]` — con `espina` (peor rango que lo toca, `null` si ninguno) y `conteoHallazgos`, **ya ordenadas**: gravedad primero, cantidad para desempatar, los fármacos libres al final. Si la ficha del fármaco menciona alcohol o controles, suma `temas` (`alcohol`, `controles`) y `productoComercialId`; no es un hallazgo ni tiene severidad
 
 ### `POST /pacientes/:pacienteId/cockpit/simular` · 🔒 · suscripción
 ```json
@@ -418,6 +418,10 @@ alternativa terapéutica cargada; salió la tabla renal SEN cruda sin curar.
 La ficha **libre**: composición, presentación, familia alergénica, y el
 **estado** de cada una de las cinco restricciones (`ok`, `evitar`, `precaucion`,
 `ajustar`, `sindato`) con su glosa. El estado sí; el detalle no.
+
+`menciones[]` trae, por principio activo, las frases textuales de la monografía
+sobre `alcohol` y `controles`, elegidas por una lista fija de palabras. Con
+`GFH_MENCIONES=off` llega vacía y el cockpit no marca ningún fármaco.
 
 ### `GET /catalogo/productos/:id/presentaciones`
 Otros envases/dosis del mismo producto (mismo nombre y laboratorio) — para la
