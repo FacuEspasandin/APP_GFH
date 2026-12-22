@@ -116,6 +116,12 @@ export interface ContextoCockpit {
   umbralAdultoMayor: number;
 }
 
+/** Cambios de tratamiento que se quieren probar sin escribir nada. */
+export interface CambiosSimulados {
+  quitar: readonly string[];
+  agregar: readonly { productoComercialId: string; via: string }[];
+}
+
 export interface RepositorioCockpit {
   /**
    * Trae el contexto completo de un paciente. `medicoId` es obligatorio y va en
@@ -125,5 +131,9 @@ export interface RepositorioCockpit {
    * cosas son el mismo resultado a propósito: distinguirlas filtraría
    * información sobre pacientes ajenos.
    */
-  cargarContexto(medicoId: string, pacienteId: string): Promise<ContextoCockpit | null>;
+  cargarContexto(
+    medicoId: string,
+    pacienteId: string,
+    cambios?: CambiosSimulados,
+  ): Promise<ContextoCockpit | null>;
 }

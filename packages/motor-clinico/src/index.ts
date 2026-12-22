@@ -3,6 +3,7 @@ export * from './ajuste-renal';
 export * from './armar-respuesta-cockpit';
 export * from './alergias';
 export * from './alternativas';
+export * from './comparar-hallazgos';
 export * from './condiciones';
 export * from './evaluar-cockpit';
 export * from './hallazgos';

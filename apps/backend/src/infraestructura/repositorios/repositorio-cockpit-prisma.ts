@@ -23,11 +23,12 @@
  * condición del where, no la memoria de quien escribe el endpoint.
  */
 
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient, ViaAdministracion } from '@prisma/client';
 
 import type {
   AjusteHepaticoDeFarmaco,
   AjusteRenalDeFarmaco,
+  CambiosSimulados,
   AlertaDeCatalogo,
   ComponenteConGrupos,
   ContextoCockpit,
@@ -44,13 +45,60 @@ import { edadEnAnios } from '@gfh/shared-types';
 import type { Curacion } from '@gfh/motor-clinico';
 import type { AlergiaPaciente, GrupoAlergenico } from '@gfh/motor-clinico';
 
+/** Lo que hace falta de un producto para evaluarlo. */
+const CON_PRINCIPIOS = {
+  include: {
+    principiosActivos: {
+      include: {
+        principioActivo: {
+          include: { gruposAlergenicos: { select: { grupoAlergenicoId: true as const } } },
+        },
+      },
+    },
+  },
+};
+
+export class ProductoInexistente extends Error {}
+
 export class RepositorioCockpitPrisma implements RepositorioCockpit {
+  /** Las prescripciones que todavía no existen, con la forma de las que sí. */
+  private async simuladas(agregar: CambiosSimulados['agregar']) {
+    if (agregar.length === 0) return [];
+    const productos = await this.prisma.productoComercial.findMany({
+      where: { id: { in: agregar.map((a) => a.productoComercialId) } },
+      ...CON_PRINCIPIOS,
+    });
+    const porId = new Map(productos.map((p) => [p.id, p]));
+    return agregar.map((a, i) => {
+      const producto = porId.get(a.productoComercialId);
+      if (!producto) throw new ProductoInexistente();
+      return {
+        id: `sim-${i}`,
+        esFarmacoLibre: false,
+        nombreLibre: null,
+        productoComercialId: producto.id,
+        productoComercial: producto,
+        dosis: '',
+        frecuencia: '',
+        via: a.via as ViaAdministracion,
+      };
+    });
+  }
+
   constructor(
     private readonly prisma: PrismaClient,
     private readonly ahora: () => Date = () => new Date(),
   ) {}
 
-  async cargarContexto(medicoId: string, pacienteId: string): Promise<ContextoCockpit | null> {
+  /**
+   * `cambios` arma el mismo contexto como si el tratamiento ya fuera otro, para
+   * simular. No escribe nada.
+   */
+  async cargarContexto(
+    medicoId: string,
+    pacienteId: string,
+    cambios?: CambiosSimulados,
+  ): Promise<ContextoCockpit | null> {
     // (1) El paciente. `medicoId` en el where: si el paciente es de otro
     //     médico, esto devuelve null igual que si no existiera. Distinguir los
     //     dos casos filtraría información sobre pacientes ajenos.
@@ -69,19 +117,7 @@ export class RepositorioCockpitPrisma implements RepositorioCockpit {
         // muestra se decide después, por gravedad (`ordenarTratamiento`); éste
         // es sólo el piso determinista sobre el que se aplica.
         orderBy: { createdAt: 'asc' },
-        include: {
-          productoComercial: {
-            include: {
-              principiosActivos: {
-                include: {
-                  principioActivo: {
-                    include: { gruposAlergenicos: { select: { grupoAlergenicoId: true } } },
-                  },
-                },
-              },
-            },
-          },
-        },
+        include: { productoComercial: CON_PRINCIPIOS },
       }),
       this.prisma.condicionPaciente.findMany({
         where: { medicoId, pacienteId, activo: true },
@@ -92,7 +128,14 @@ export class RepositorioCockpitPrisma implements RepositorioCockpit {
     ]);
 
     // --- armado en memoria, sin más consultas -------------------------------
-    const prescripcionesDominio: PrescripcionActiva[] = prescripciones.map((pr) => {
+    const vigentes = cambios
+      ? [
+          ...prescripciones.filter((pr) => !cambios.quitar.includes(pr.id)),
+          ...(await this.simuladas(cambios.agregar)),
+        ]
+      : prescripciones;
+
+    const prescripcionesDominio: PrescripcionActiva[] = vigentes.map((pr) => {
       const componentes: ComponenteConGrupos[] = (
         pr.productoComercial?.principiosActivos ?? []
       ).map((pcpa) => ({

@@ -2,12 +2,18 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 
 import {
   armarRespuestaCockpit,
+  compararHallazgos,
   evaluarCockpit,
+  type CambiosSimulados,
   type RespuestaCockpit,
 } from '@gfh/motor-clinico';
 import { CatalogoInteraccionesService } from '../../infraestructura/catalogo/catalogo-interacciones.service';
 import { PrismaService } from '../../infraestructura/prisma/prisma.service';
-import { RepositorioCockpitPrisma } from '../../infraestructura/repositorios/repositorio-cockpit-prisma';
+import {
+  ProductoInexistente,
+  RepositorioCockpitPrisma,
+} from '../../infraestructura/repositorios/repositorio-cockpit-prisma';
+import { tratamientoCambio } from '../tratamiento/tratamiento-cambio';
 import { persistirInteracciones } from './persistir-interacciones';
 
 export type { PacienteResumen, PrescripcionResumen, RespuestaCockpit } from '@gfh/motor-clinico';
@@ -50,5 +56,36 @@ export class CockpitService {
     await persistirInteracciones(this.prisma, medicoId, pacienteId, resultado.interaccionesDetectadas);
 
     return armarRespuestaCockpit(contexto, resultado);
+  }
+
+  /**
+   * Cómo quedarían los hallazgos con otro tratamiento. **No escribe nada**: ni
+   * prescripciones, ni interacciones detectadas, ni historial.
+   */
+  async simular(medicoId: string, pacienteId: string, cambios: CambiosSimulados) {
+    const antes = await this.repositorio.cargarContexto(medicoId, pacienteId);
+    if (!antes) throw new NotFoundException('Paciente no encontrado.');
+
+    const base = antes.prescripciones.map((p) => p.id);
+    if (cambios.quitar.some((id) => !base.includes(id))) throw tratamientoCambio();
+
+    const despues = await this.repositorio
+      .cargarContexto(medicoId, pacienteId, cambios)
+      .catch((e: unknown) => {
+        if (e instanceof ProductoInexistente) throw new NotFoundException('Producto no encontrado.');
+        throw e;
+      });
+    if (!despues) throw new NotFoundException('Paciente no encontrado.');
+
+    const hoy = new Date();
+    const catalogo = this.catalogo.obtener();
+    const actual = evaluarCockpit(antes, catalogo, hoy);
+    const simulado = evaluarCockpit(despues, catalogo, hoy);
+
+    return {
+      base,
+      ...compararHallazgos(actual.hallazgos, simulado.hallazgos),
+      avisos: simulado.avisos,
+    };
   }
 }

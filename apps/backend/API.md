@@ -269,6 +269,21 @@ El corazón de la app. Corre las cinco verificaciones y devuelve:
 - `avisos[]` — ausencias de dato, no hallazgos: `SIN_CLCR`, `SIN_CHILD_PUGH`, `SIN_TABLA_HEPATICA`, `SIN_SEMANA_GESTACION`, `FARMACO_LIBRE_CLCR_BAJO`
 - `prescripciones[]` — con `espina` (peor rango que lo toca, `null` si ninguno) y `conteoHallazgos`, **ya ordenadas**: gravedad primero, cantidad para desempatar, los fármacos libres al final
 
+### `POST /pacientes/:pacienteId/cockpit/simular` · 🔒 · suscripción
+```json
+{ "quitar": ["prescripcionId"], "agregar": [{ "productoComercialId": "uuid", "via": "ORAL" }] }
+```
+Cómo quedarían los hallazgos con ese cambio: `aparecen`, `desaparecen`, `siguen`,
+`avisos` y `base` (las prescripciones activas sobre las que se calculó).
+**No escribe nada.** La dosis no se manda: no cambia ningún hallazgo.
+
+### `POST /pacientes/:pacienteId/aplicar-simulacion` · 🔒 · suscripción
+```json
+{ "base": ["…"], "quitar": ["…"], "agregar": [{ "productoComercialId": "uuid", "via": "ORAL", "dosis": "5 mg", "frecuencia": "cada 12 h" }], "confirmarAlergiaCruzada": false }
+```
+Suspende y agrega en una transacción. `409 TRATAMIENTO_CAMBIO` si las activas ya
+no son las de `base`; las mismas respuestas de alergia que el alta.
+
 ### `GET /pacientes/:pacienteId/cockpit/contexto-offline` · 🔒 · suscripción
 El `ContextoCockpit` crudo (sin evaluar), para que la app lo guarde y corra el
 mismo motor localmente sin señal. No es el resultado del cockpit — eso lo

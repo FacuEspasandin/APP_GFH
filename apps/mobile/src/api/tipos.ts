@@ -131,6 +131,18 @@ export interface Cockpit {
   calculadoConDatosDe?: string;
 }
 
+// --- simulación de tratamiento ------------------------------------------------
+
+export interface Simulacion {
+  /** Las prescripciones sobre las que se calculó: si cambian, no se aplica. */
+  base: string[];
+  aparecen: Hallazgo[];
+  desaparecen: Hallazgo[];
+  siguen: Hallazgo[];
+  /** Lo que no se pudo evaluar con el tratamiento simulado. */
+  avisos: Array<{ codigo: string; detalle: string }>;
+}
+
 // --- perfil y sesión ---------------------------------------------------------
 
 export interface Medico {

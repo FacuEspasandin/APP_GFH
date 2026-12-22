@@ -13,6 +13,7 @@ import type {
   Inicio,
   Medico,
   Paciente,
+  Simulacion,
   PacienteHepatico,
   PreguntaFrecuente,
   ProblemaComun,
@@ -134,6 +135,16 @@ export const historial = <T>(
 };
 
 // --- 7. tratamiento ----------------------------------------------------------
+
+/** Cómo quedarían los hallazgos. No guarda nada. */
+export const simularTratamiento = (pacienteId: string, cambios: unknown) =>
+  api.post<Simulacion>(`/pacientes/${pacienteId}/cockpit/simular`, cambios);
+
+export const aplicarSimulacion = (pacienteId: string, cambios: unknown) =>
+  api.post<{ agregados: number; suspendidos: number }>(
+    `/pacientes/${pacienteId}/aplicar-simulacion`,
+    cambios,
+  );
 
 export const agregarPrescripcion = (pacienteId: string, datos: Record<string, unknown>) =>
   api.post<{ id: string }>(`/pacientes/${pacienteId}/prescripciones`, datos);

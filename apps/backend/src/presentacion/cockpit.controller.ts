@@ -1,4 +1,14 @@
-import { Controller, Get, Inject, NotFoundException, Param, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  HttpCode,
+  Inject,
+  NotFoundException,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 
 import { PrismaService } from '../infraestructura/prisma/prisma.service';
 import { RepositorioCockpitPrisma } from '../infraestructura/repositorios/repositorio-cockpit-prisma';
@@ -6,7 +16,9 @@ import { CockpitService } from '../aplicacion/cockpit/cockpit.service';
 import { DemoService } from '../aplicacion/demo/demo.service';
 import { esDelDemo } from '../aplicacion/demo/paciente-demo';
 import { AccesoService } from '../aplicacion/suscripcion/acceso.service';
+import { Cuerpo } from './comun/cuerpo';
 import { IdPacientePipe } from './comun/id-paciente.pipe';
+import { SimularTratamientoDto } from './dto/tratamiento.dto';
 import { JwtGuard, MedicoActual } from './comun/medico-actual';
 import { SuscripcionGuard } from './comun/suscripcion.guard';
 
@@ -65,6 +77,18 @@ export class CockpitController {
       avisos: r.avisos,
       condicionesEfectivas: r.condicionesEfectivasCodigos,
     };
+  }
+
+  /** Cómo quedarían los hallazgos con otro tratamiento, sin guardar nada. */
+  @Post('simular')
+  @HttpCode(200)
+  async simular(
+    @MedicoActual() medicoId: string,
+    @Param('pacienteId', new ParseUUIDPipe()) pacienteId: string,
+    @Cuerpo(SimularTratamientoDto) dto: SimularTratamientoDto,
+  ) {
+    await this.acceso.exigirSuscripcion(medicoId, 'Simular cambios de tratamiento');
+    return this.cockpit.simular(medicoId, pacienteId, dto);
   }
 
   /**

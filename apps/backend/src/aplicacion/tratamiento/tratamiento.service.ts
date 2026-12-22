@@ -5,10 +5,12 @@ import { PrismaService } from '../../infraestructura/prisma/prisma.service';
 import { EventosService } from '../historial/eventos.service';
 import { conUnidad, diferencias, nombreFarmaco, pauta } from '../historial/redaccion';
 import { exigirTope, TOPES } from '../topes';
+import { tratamientoCambio } from './tratamiento-cambio';
 import type {
   ActualizarPrescripcionDto,
   AgregarAlergiaDto,
   AgregarCondicionDto,
+  AplicarSimulacionDto,
   CrearPrescripcionDto,
   DatosHepaticosDto,
   DatosRenalesDto,
@@ -74,30 +76,12 @@ export class TratamientoService {
     );
 
     if (!dto.esFarmacoLibre && dto.productoComercialId) {
-      const coincidencias = await this.evaluarAlergiasDeProducto(
+      await this.exigirSinAlergia(
         medicoId,
         pacienteId,
         dto.productoComercialId,
+        dto.confirmarAlergiaCruzada,
       );
-
-      const bloquea = coincidencias.find((c) => c.bloquea);
-      if (bloquea) {
-        throw new ConflictException({
-          codigo: 'ALERGIA_BLOQUEA',
-          mensaje:
-            'El paciente tiene alergia grave registrada a este principio activo. No se puede prescribir.',
-          coincidencias,
-        });
-      }
-
-      const requiereConfirmar = coincidencias.filter((c) => c.requiereConfirmacion);
-      if (requiereConfirmar.length > 0 && dto.confirmarAlergiaCruzada !== true) {
-        throw new ConflictException({
-          codigo: 'ALERGIA_REQUIERE_CONFIRMACION',
-          mensaje: 'Hay una alergia relacionada. Confirmá para continuar.',
-          coincidencias: requiereConfirmar,
-        });
-      }
     }
 
     const creada = await this.prisma.prescripcion.create({
@@ -125,6 +109,95 @@ export class TratamientoService {
     });
 
     return creada;
+  }
+
+  /**
+   * Aplica de una vez lo que se probó en la simulación: suspende y agrega en la
+   * misma transacción, o no hace nada.
+   *
+   * Las validaciones son las del alta normal. Si el tratamiento ya no es el que
+   * se simuló, se rechaza: el médico decidió mirando otra cosa.
+   */
+  async aplicarSimulacion(medicoId: string, pacienteId: string, dto: AplicarSimulacionDto) {
+    await this.exigirPaciente(medicoId, pacienteId);
+
+    const todas = await this.prisma.prescripcion.findMany({
+      where: { medicoId, pacienteId },
+      include: { productoComercial: { select: { nombreComercial: true } } },
+    });
+    const activas = todas.filter((p) => p.estado === 'ACTIVO');
+    const base = new Set(dto.base);
+    if (activas.length !== base.size || activas.some((p) => !base.has(p.id))) throw tratamientoCambio();
+    if (dto.quitar.some((id) => !base.has(id))) throw tratamientoCambio();
+
+    if (dto.agregar.length > 0) {
+      // El tope es por fila, y las suspendidas siguen siendo filas.
+      exigirTope(
+        todas.length + dto.agregar.length - 1,
+        TOPES.prescripcionesPorPaciente,
+        'fármacos por paciente',
+      );
+    }
+
+    const productos = await this.prisma.productoComercial.findMany({
+      where: { id: { in: dto.agregar.map((a) => a.productoComercialId) } },
+      select: { id: true, nombreComercial: true },
+    });
+    const nombres = new Map(productos.map((p) => [p.id, p]));
+    for (const a of dto.agregar) {
+      if (!nombres.has(a.productoComercialId)) throw new NotFoundException('Producto no encontrado.');
+      await this.exigirSinAlergia(medicoId, pacienteId, a.productoComercialId, dto.confirmarAlergiaCruzada);
+    }
+
+    const aSuspender = activas.filter((p) => dto.quitar.includes(p.id));
+    await this.prisma.$transaction([
+      this.prisma.prescripcion.updateMany({
+        where: { medicoId, pacienteId, id: { in: aSuspender.map((p) => p.id) } },
+        data: { estado: 'SUSPENDIDO' },
+      }),
+      ...dto.agregar.map((a) =>
+        this.prisma.prescripcion.create({
+          data: {
+            medicoId,
+            pacienteId,
+            productoComercialId: a.productoComercialId,
+            esFarmacoLibre: false,
+            dosis: a.dosis,
+            frecuencia: a.frecuencia,
+            via: a.via,
+            estado: 'ACTIVO',
+          },
+        }),
+      ),
+    ]);
+
+    // El historial se escribe después: si la transacción falla, no queda
+    // contado algo que no pasó.
+    for (const p of aSuspender) {
+      await this.eventos.registrar({
+        medicoId,
+        pacienteId,
+        tipo: 'FARMACO_SUSPENDIDO',
+        titulo: nombreFarmaco({ ...p, producto: p.productoComercial }) + ' suspendido',
+        detalle: 'Estaba en ' + pauta(p) + '.',
+      });
+    }
+    for (const a of dto.agregar) {
+      await this.eventos.registrar({
+        medicoId,
+        pacienteId,
+        tipo: 'FARMACO_AGREGADO',
+        titulo:
+          nombreFarmaco({
+            esFarmacoLibre: false,
+            nombreLibre: null,
+            producto: nombres.get(a.productoComercialId) ?? null,
+          }) + ' agregado',
+        detalle: pauta(a),
+      });
+    }
+
+    return { agregados: dto.agregar.length, suspendidos: aSuspender.length };
   }
 
   /**
@@ -673,6 +746,34 @@ export class TratamientoService {
     const paciente = await this.prisma.paciente.findFirst({ where: { id: pacienteId, medicoId } });
     if (!paciente) throw new NotFoundException('Paciente no encontrado.');
     return paciente;
+  }
+
+  /** El flujo de alergia de motor §7.5: bloquea, pide confirmación o deja pasar. */
+  private async exigirSinAlergia(
+    medicoId: string,
+    pacienteId: string,
+    productoComercialId: string,
+    confirmada: boolean | undefined,
+  ): Promise<void> {
+    const coincidencias = await this.evaluarAlergiasDeProducto(medicoId, pacienteId, productoComercialId);
+
+    if (coincidencias.some((c) => c.bloquea)) {
+      throw new ConflictException({
+        codigo: 'ALERGIA_BLOQUEA',
+        mensaje:
+          'El paciente tiene alergia grave registrada a este principio activo. No se puede prescribir.',
+        coincidencias,
+      });
+    }
+
+    const requiereConfirmar = coincidencias.filter((c) => c.requiereConfirmacion);
+    if (requiereConfirmar.length > 0 && confirmada !== true) {
+      throw new ConflictException({
+        codigo: 'ALERGIA_REQUIERE_CONFIRMACION',
+        mensaje: 'Hay una alergia relacionada. Confirmá para continuar.',
+        coincidencias: requiereConfirmar,
+      });
+    }
   }
 
   private async evaluarAlergiasDeProducto(

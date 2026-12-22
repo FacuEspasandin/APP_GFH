@@ -15,6 +15,7 @@ import {
   Max,
   Min,
   ValidateIf,
+  ValidateNested,
 } from 'class-validator';
 
 export enum ViaDto {
@@ -197,4 +198,41 @@ export class HerramientaRenalDto {
   @IsOptional() @Type(() => Number) @IsNumber() @Min(0.1) @Max(500) pesoKg?: number;
   @IsOptional() @Type(() => Number) @IsNumber() @Min(0.01) @Max(30) creatininaMgDl?: number;
   @IsOptional() @IsEnum(['M', 'F', 'OTRO']) sexo?: 'M' | 'F' | 'OTRO';
+}
+
+// --- simulación de tratamiento ----------------------------------------------
+
+export class ProductoSimuladoDto {
+  @IsUUID() productoComercialId!: string;
+  @IsEnum(ViaDto) via!: ViaDto;
+}
+
+export class SimularTratamientoDto {
+  @IsArray() @ArrayMaxSize(60) @IsUUID(undefined, { each: true }) quitar!: string[];
+
+  @IsArray()
+  @ArrayMaxSize(20)
+  @ValidateNested({ each: true })
+  @Type(() => ProductoSimuladoDto)
+  agregar!: ProductoSimuladoDto[];
+}
+
+export class ProductoAAplicarDto extends ProductoSimuladoDto {
+  @IsString() @Length(1, 60) dosis!: string;
+  @IsString() @Length(1, 60) frecuencia!: string;
+}
+
+export class AplicarSimulacionDto {
+  /** Las prescripciones activas sobre las que se simuló. */
+  @IsArray() @ArrayMaxSize(60) @IsUUID(undefined, { each: true }) base!: string[];
+
+  @IsArray() @ArrayMaxSize(60) @IsUUID(undefined, { each: true }) quitar!: string[];
+
+  @IsArray()
+  @ArrayMaxSize(20)
+  @ValidateNested({ each: true })
+  @Type(() => ProductoAAplicarDto)
+  agregar!: ProductoAAplicarDto[];
+
+  @IsOptional() @IsBoolean() confirmarAlergiaCruzada?: boolean;
 }

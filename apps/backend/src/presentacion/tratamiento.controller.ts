@@ -29,6 +29,7 @@ import {
   ActualizarPrescripcionDto,
   AgregarAlergiaDto,
   AgregarCondicionDto,
+  AplicarSimulacionDto,
   CrearPrescripcionDto,
   DatosHepaticosDto,
   DatosRenalesDto,
@@ -51,6 +52,17 @@ export class TratamientoController {
     @Cuerpo(CrearPrescripcionDto) dto: CrearPrescripcionDto,
   ) {
     return this.tratamiento.crearPrescripcion(medicoId, pacienteId, dto);
+  }
+
+  @DePago('Cambiar el tratamiento')
+  @Post('pacientes/:id/aplicar-simulacion')
+  @HttpCode(200)
+  aplicarSimulacion(
+    @MedicoActual() medicoId: string,
+    @Param('id', new ParseUUIDPipe()) pacienteId: string,
+    @Cuerpo(AplicarSimulacionDto) dto: AplicarSimulacionDto,
+  ) {
+    return this.tratamiento.aplicarSimulacion(medicoId, pacienteId, dto);
   }
 
   @DePago('Editar una prescripción')
