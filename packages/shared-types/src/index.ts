@@ -1,3 +1,4 @@
+export * from './calculos-medio-interno';
 export * from './child-pugh';
 export * from './clcr';
 export * from './enums';

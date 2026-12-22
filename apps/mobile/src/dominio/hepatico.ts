@@ -196,6 +196,14 @@ export function sePuedeGuardar(b: Borrador): boolean {
   return Object.keys(cuerpoDeGuardado(b)).length > 0;
 }
 
+/**
+ * Con criterios incompletos el servidor deja la clase vacía. Si el paciente ya
+ * tiene una, guardar así la borraría sin que nadie lo pida.
+ */
+export function perderiaLaClase(claseGuardada: string | null, b: Borrador): boolean {
+  return claseGuardada !== null && evaluar(b).clase === null;
+}
+
 /** «Faltan dos: ascitis y encefalopatía.» */
 export function textoDeFaltantes(faltan: readonly CriterioChildPugh[]): string | null {
   if (faltan.length === 0) return null;

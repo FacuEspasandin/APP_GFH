@@ -74,6 +74,8 @@ function resolverColorTramo(color: string | undefined): string {
 export interface Cifra {
   valor: number | null;
   porQueNo?: string;
+  /** El número salió, pero hay algo que el médico tiene que mirar antes de usarlo. */
+  aviso?: string;
 }
 
 /**
@@ -713,6 +715,8 @@ function Resultado({
               <Text className="font-sans mt-1 text-meta leading-5 text-ink-suave">
                 {porQueNoHay(cifra)}
               </Text>
+            ) : cifra?.aviso ? (
+              <Text className="font-sans mt-1 text-meta leading-5 text-peligro-ink">{cifra.aviso}</Text>
             ) : null}
           </View>
         );

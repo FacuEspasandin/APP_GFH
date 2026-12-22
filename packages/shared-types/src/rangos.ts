@@ -127,6 +127,13 @@ export const RANGOS = {
 
   // --- Maddrey: PT del paciente y del control del mismo laboratorio -----------
   ptSegundos: { min: 5, max: 100, decimales: 1, habitual: { min: 9, max: 40 } },
+
+  // --- Infusiones y fenitoína -------------------------------------------------
+  volumenMl: { min: 0, max: 10000, minExclusivo: true, decimales: 0, habitual: { min: 10, max: 3000 } },
+  horasInfusion: { min: 0, max: 72, minExclusivo: true, decimales: 0, habitual: { min: 0.25, max: 24 } },
+  dosisMcgKgMin: { min: 0, max: 1000, minExclusivo: true, decimales: 0, habitual: { min: 0.01, max: 50 } },
+  drogaMg: { min: 0, max: 100000, minExclusivo: true, decimales: 0, habitual: { min: 0.1, max: 5000 } },
+  fenitoinaMcgMl: { min: 0, max: 100, minExclusivo: true, decimales: 0, habitual: { min: 1, max: 40 } },
 } as const satisfies Record<string, Rango>;
 
 export type CampoConRango = keyof typeof RANGOS;

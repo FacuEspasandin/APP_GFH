@@ -11,7 +11,7 @@
 import { RANGOS, type Borrador, type Rango, type Unidades } from '@gfh/shared-types';
 
 import type { CondicionesYAlergias, PacienteCockpit, PacienteHepatico } from '@/api/tipos';
-import { borradorDesde, cuerpoDeGuardado, evaluar } from './hepatico';
+import { borradorDesde, cuerpoDeGuardado, perderiaLaClase } from './hepatico';
 import { aBorradorDelMolde, desdeBorradorDelMolde } from './molde-child-pugh';
 
 export type CalculadoraDePaciente =
@@ -20,7 +20,11 @@ export type CalculadoraDePaciente =
   | 'superficie-corporal'
   | 'peso-ideal'
   | 'child-pugh'
-  | 'cha2ds2-vasc';
+  | 'cha2ds2-vasc'
+  | 'ckd-epi'
+  | 'dosis-infusion'
+  | 'deficit-agua'
+  | 'deficit-sodio';
 
 /** Lo que se ofrece desde el paciente, en el orden en que se muestra. */
 export const CALCULADORAS_DE_PACIENTE: readonly {
@@ -30,11 +34,15 @@ export const CALCULADORAS_DE_PACIENTE: readonly {
   ruta: string;
 }[] = [
   { clave: 'clcr', titulo: 'Clearance de creatinina', detalle: 'Cockcroft-Gault', ruta: '/herramientas/clcr' },
+  { clave: 'ckd-epi', titulo: 'Filtrado glomerular (CKD-EPI)', detalle: 'CKD-EPI 2021', ruta: '/herramientas/ckd-epi' },
   { clave: 'imc', titulo: 'Índice de masa corporal', detalle: 'Peso y talla', ruta: '/herramientas/imc' },
   { clave: 'superficie-corporal', titulo: 'Superficie corporal', detalle: 'Mosteller', ruta: '/herramientas/superficie-corporal' },
   { clave: 'peso-ideal', titulo: 'Peso ideal y ajustado', detalle: 'Devine', ruta: '/herramientas/peso-ideal' },
   { clave: 'child-pugh', titulo: 'Child-Pugh', detalle: 'Función hepática', ruta: '/herramientas/hepatico' },
   { clave: 'cha2ds2-vasc', titulo: 'CHA2DS2-VASc', detalle: 'Riesgo de ACV en fibrilación auricular', ruta: '/herramientas/cha2ds2-vasc' },
+  { clave: 'dosis-infusion', titulo: 'Dosis en infusión', detalle: 'mcg/kg/min a mL/h', ruta: '/herramientas/dosis-infusion' },
+  { clave: 'deficit-agua', titulo: 'Déficit de agua libre', detalle: 'Hipernatremia', ruta: '/herramientas/deficit-agua' },
+  { clave: 'deficit-sodio', titulo: 'Déficit de sodio', detalle: 'Hiponatremia', ruta: '/herramientas/deficit-sodio' },
 ];
 
 export interface DatosDelPaciente {
@@ -87,7 +95,17 @@ const CAMPOS_NUMERICOS: Partial<Record<CalculadoraDePaciente, Record<string, Cam
   imc: { pesoKg: 'pesoKg', alturaCm: 'alturaCm' },
   'superficie-corporal': { pesoKg: 'pesoKg', tallaCm: 'alturaCm' },
   'peso-ideal': { tallaCm: 'alturaCm', pesoKg: 'pesoKg' },
+  'ckd-epi': { creatininaMgDl: 'creatininaMgDl' },
+  'dosis-infusion': { pesoKg: 'pesoKg' },
+  'deficit-agua': { pesoKg: 'pesoKg' },
+  'deficit-sodio': { pesoKg: 'pesoKg' },
 };
+
+/** Cuáles piden la edad y el sexo como campos propios. */
+const CON_EDAD: readonly CalculadoraDePaciente[] = ['clcr', 'ckd-epi', 'deficit-agua', 'deficit-sodio'];
+const CON_SEXO: readonly CalculadoraDePaciente[] = [...CON_EDAD, 'peso-ideal'];
+/** Fórmulas que no valen en menores. */
+const SOLO_ADULTOS: readonly CalculadoraDePaciente[] = ['clcr', 'imc', 'ckd-epi', 'deficit-agua', 'deficit-sodio'];
 
 const NOMBRE_SEXO: Record<string, string> = { M: 'Hombre', F: 'Mujer', OTRO: 'Otro' };
 
@@ -130,9 +148,9 @@ export function precargar(clave: CalculadoraDePaciente, datos: DatosDelPaciente)
     else borrador[campo] = String(valor);
   }
 
-  if (clave === 'clcr') borrador.edadAnios = String(p.edadAnios);
-  if (clave === 'clcr' || clave === 'peso-ideal') borrador.sexo = p.sexo;
-  if ((clave === 'clcr' || clave === 'imc') && p.edadAnios < 18) {
+  if (CON_EDAD.includes(clave)) borrador.edadAnios = String(p.edadAnios);
+  if (CON_SEXO.includes(clave)) borrador.sexo = p.sexo;
+  if (SOLO_ADULTOS.includes(clave) && p.edadAnios < 18) {
     avisos.push('Esta fórmula no aplica a menores de 18 años.');
   }
 
@@ -200,7 +218,7 @@ export function cambiosRespectoDelPaciente(
     });
   }
 
-  if ((clave === 'clcr' || clave === 'peso-ideal') && borrador.sexo && borrador.sexo !== p.sexo) {
+  if (CON_SEXO.includes(clave) && borrador.sexo && borrador.sexo !== p.sexo) {
     cambios.push({
       clave: 'sexo',
       rotulo: 'Sexo biológico',
@@ -210,7 +228,7 @@ export function cambiosRespectoDelPaciente(
     });
   }
 
-  if (clave === 'clcr') {
+  if (CON_EDAD.includes(clave)) {
     const edad = leerNumero(borrador.edadAnios, RANGOS.edadAnios);
     if (edad !== null && edad !== p.edadAnios) {
       notas.push('La edad sale de la fecha de nacimiento: se corrige desde «Editar paciente».');
@@ -253,10 +271,8 @@ export function cambiosRespectoDelPaciente(
     const antes = cuerpoDeGuardado(desdeBorradorDelMolde(guardado.borrador, guardado.unidades));
     const despues = cuerpoDeGuardado(desdeBorradorDelMolde(borrador, unidades));
     const distintos = Object.keys(despues).filter((k) => despues[k] !== antes[k]);
-    // Con criterios incompletos el servidor deja la clase vacía: si el paciente
-    // ya tiene una, no se ofrece guardar algo que la borraría.
     const clase = datos.paciente.childPughClase;
-    const pierdeLaClase = clase !== null && evaluar(desdeBorradorDelMolde(borrador, unidades)).clase === null;
+    const pierdeLaClase = perderiaLaClase(clase, desdeBorradorDelMolde(borrador, unidades));
     if (distintos.length > 0 && pierdeLaClase) {
       notas.push(
         `Para actualizar el paciente completá los cinco criterios: con menos se perdería la clase ${clase} guardada.`,

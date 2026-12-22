@@ -5,7 +5,13 @@ import { Text, View } from 'react-native';
 
 import * as API from '@/api/endpoints';
 import { invalidarPaciente } from '@/dominio/cockpit';
-import { cuerpoDeGuardado, evaluar, sePuedeGuardar, borradorDesde } from '@/dominio/hepatico';
+import {
+  borradorDesde,
+  cuerpoDeGuardado,
+  evaluar,
+  perderiaLaClase,
+  sePuedeGuardar,
+} from '@/dominio/hepatico';
 import {
   aBorradorDelMolde,
   desdeBorradorDelMolde,
@@ -133,6 +139,7 @@ export default function DatosHepaticos() {
   const enDominio = desdeBorradorDelMolde(actual.borrador, actual.unidades);
   const r = evaluar(enDominio);
   const yaTenia = paciente.childPughClase !== null;
+  const borraria = perderiaLaClase(paciente.childPughClase, enDominio);
 
   return (
     <View className="flex-1 bg-paper">
@@ -145,13 +152,15 @@ export default function DatosHepaticos() {
           rotulo: yaTenia ? 'Actualizar' : 'Guardar y recalcular',
           onGuardar: () => guardar.mutate(),
           guardando: guardar.isPending,
-          listo: sePuedeGuardar(enDominio),
+          listo: sePuedeGuardar(enDominio) && !borraria,
         }}
         extra={
           <>
             <Superficie elevacion="plana" className="mb-3.5 mt-3.5 px-3.5 py-3">
               <Text className="font-sans text-meta leading-5 text-ink-suave">
-                {r.clase === null
+                {borraria
+                  ? `Para actualizar completá los cinco criterios: con menos se perdería la clase ${paciente.childPughClase} guardada.`
+                  : r.clase === null
                   ? 'La clase se guarda cuando estén los cinco criterios. Mientras tanto, lo que cargues queda igual.'
                   : 'La clase queda en el paciente. El ajuste por fármaco se aplica solo sobre el tratamiento que ya cargaste, en los fármacos que tienen tabla hepática.'}
               </Text>

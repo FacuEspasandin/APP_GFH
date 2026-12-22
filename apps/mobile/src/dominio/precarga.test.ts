@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PacienteCockpit, PacienteHepatico } from '@/api/tipos';
+import { borradorDesde, perderiaLaClase } from './hepatico';
 import { calcularClcrParaMolde } from './molde-clcr';
 import {
   avisoDeClcrManual,
@@ -78,6 +79,12 @@ describe('precargar', () => {
     expect(precargar('superficie-corporal', datos({ edadAnios: 10 })).avisos).toEqual([]);
   });
 
+  it('las nuevas arrancan con lo que el paciente tiene, y nada más', () => {
+    expect(precargar('ckd-epi', datos()).borrador).toEqual({ edadAnios: '78', creatininaMgDl: '1.6', sexo: 'F' });
+    expect(precargar('deficit-sodio', datos()).borrador).toEqual({ edadAnios: '78', pesoKg: '62', sexo: 'F' });
+    expect(precargar('dosis-infusion', datos()).borrador).toEqual({ pesoKg: '62' });
+  });
+
   it('usa la talla con la clave que pide cada calculadora', () => {
     expect(precargar('imc', datos()).borrador.alturaCm).toBe('158');
     expect(precargar('superficie-corporal', datos()).borrador.tallaCm).toBe('158');
@@ -111,7 +118,7 @@ describe('cambiosRespectoDelPaciente', () => {
   const sinTocar = (clave: Parameters<typeof precargar>[0], d = datos()) =>
     cambiosRespectoDelPaciente(clave, d, precargar(clave, d).borrador, {});
 
-  it.each(['clcr', 'imc', 'superficie-corporal', 'peso-ideal', 'child-pugh'] as const)(
+  it.each(['clcr', 'imc', 'superficie-corporal', 'peso-ideal', 'child-pugh', 'ckd-epi', 'dosis-infusion', 'deficit-agua', 'deficit-sodio'] as const)(
     '%s sin tocar nada no ofrece cambios',
     (clave) => {
       expect(sinTocar(clave).cambios).toEqual([]);
@@ -192,5 +199,32 @@ describe('cambiosRespectoDelPaciente', () => {
     const { cambios } = cambiosRespectoDelPaciente('clcr', d, { pesoKg: '60' }, {});
     expect(avisoDeClcrManual(d.paciente, cambios)).not.toBeNull();
     expect(avisoDeClcrManual(paciente, cambios)).toBeNull();
+  });
+});
+
+describe('perderiaLaClase', () => {
+  const incompleto = borradorDesde({
+    bilirrubinaPuntos: 1,
+    bilirrubinaMgDl: null,
+    albuminaGDl: null,
+    inr: null,
+    ascitis: null,
+    encefalopatia: null,
+  });
+  const completo = borradorDesde({
+    bilirrubinaPuntos: 1,
+    albuminaPuntos: 1,
+    inrPuntos: 1,
+    bilirrubinaMgDl: null,
+    albuminaGDl: null,
+    inr: null,
+    ascitis: 'AUSENTE',
+    encefalopatia: 'AUSENTE',
+  });
+
+  it('sólo frena cuando hay una clase guardada y faltan criterios', () => {
+    expect(perderiaLaClase('B', incompleto)).toBe(true);
+    expect(perderiaLaClase(null, incompleto)).toBe(false);
+    expect(perderiaLaClase('B', completo)).toBe(false);
   });
 });

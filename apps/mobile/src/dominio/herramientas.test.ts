@@ -65,7 +65,7 @@ describe('el catálogo', () => {
 
 describe('filtrar por categoría', () => {
   it('«Riñón» trae las calculadoras y el ajuste', () => {
-    expect(claves(filtrarPorCategoria(HERRAMIENTAS, 'renal')).sort()).toEqual(['clcr', 'fena', 'renal']);
+    expect(claves(filtrarPorCategoria(HERRAMIENTAS, 'renal')).sort()).toEqual(['ckd-epi', 'clcr', 'fena', 'renal']);
   });
 
   it('una herramienta puede estar en dos categorías', () => {
@@ -93,7 +93,7 @@ describe('buscar', () => {
   });
 
   it('encuentra por las palabras extra que la pantalla no muestra', () => {
-    expect(claves(buscar(HERRAMIENTAS, 'kdigo'))).toEqual(['clcr']);
+    expect(claves(buscar(HERRAMIENTAS, 'kdigo')).sort()).toEqual(['ckd-epi', 'clcr']);
     expect(claves(buscar(HERRAMIENTAS, 'polifarmacia'))).toEqual(['interacciones']);
   });
 
@@ -143,12 +143,15 @@ describe('agrupar', () => {
     const g = agrupar(HERRAMIENTAS);
     const seccion = (titulo: string) => claves(g.find((x) => x.titulo === titulo)!.herramientas);
 
-    expect(seccion('Riñón')).toEqual(['clcr', 'fena']);
+    expect(seccion('Riñón')).toEqual(['clcr', 'fena', 'ckd-epi']);
     expect(seccion('Hígado')).toEqual(['apri', 'child-pugh', 'fib4', 'maddrey', 'meld']);
-    expect(seccion('Dosis')).toEqual(['peso-ideal', 'superficie-corporal']);
+    expect(seccion('Dosis')).toEqual(['dosis-infusion', 'infusion', 'peso-ideal', 'superficie-corporal']);
     expect(seccion('Laboratorio')).toEqual([
       'calcio-corregido',
       'ldl',
+      'deficit-agua',
+      'deficit-sodio',
+      'fenitoina',
       'hba1c',
       'homa-ir',
       'imc',
@@ -219,7 +222,7 @@ describe('agrupar', () => {
       'Cuidados críticos',
       'Contra el catálogo',
     ]);
-    expect(claves(g[0]!.herramientas)).toEqual(['clcr', 'fena']);
+    expect(claves(g[0]!.herramientas)).toEqual(['clcr', 'fena', 'ckd-epi']);
 
     // Dentro de "Contra el catálogo" (chica, sin sub-secciones) sigue
     // adelantando por ítem, como antes.
