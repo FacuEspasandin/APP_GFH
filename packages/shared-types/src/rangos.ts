@@ -133,6 +133,7 @@ export const RANGOS = {
   horasInfusion: { min: 0, max: 72, minExclusivo: true, decimales: 0, habitual: { min: 0.25, max: 24 } },
   dosisMcgKgMin: { min: 0, max: 1000, minExclusivo: true, decimales: 0, habitual: { min: 0.01, max: 50 } },
   drogaMg: { min: 0, max: 100000, minExclusivo: true, decimales: 0, habitual: { min: 0.1, max: 5000 } },
+  superficieQuemadaPct: { min: 0, max: 100, minExclusivo: true, decimales: 0, habitual: { min: 1, max: 90 } },
   fenitoinaMcgMl: { min: 0, max: 100, minExclusivo: true, decimales: 0, habitual: { min: 1, max: 40 } },
 } as const satisfies Record<string, Rango>;
 

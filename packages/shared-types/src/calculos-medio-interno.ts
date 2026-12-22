@@ -118,3 +118,40 @@ export function calcularDeficitSodio(
 
 /** Cuánto se puede subir el sodio en 24 h antes de avisar, en mEq/L. */
 export const SUBIDA_MAXIMA_SODIO_24H = 8;
+
+/**
+ * Holliday-Segar: 100 mL/kg/día los primeros 10 kg, 50 los siguientes 10 y 20
+ * el resto. La regla 4-2-1 es su versión por hora y no da exactamente lo mismo
+ * que dividir por 24: se devuelven las dos.
+ */
+export function calcularMantenimiento(pesoKg: number): { mlPorDia: number; mlPorHora421: number } {
+  exigir('pesoKg', pesoKg);
+  const primeros = Math.min(pesoKg, 10);
+  const segundos = Math.min(Math.max(pesoKg - 10, 0), 10);
+  const resto = Math.max(pesoKg - 20, 0);
+  return {
+    mlPorDia: Math.round(primeros * 100 + segundos * 50 + resto * 20),
+    mlPorHora421: a1(primeros * 4 + segundos * 2 + resto),
+  };
+}
+
+/**
+ * Reposición en las primeras 24 h de un quemado: factor × peso × % de superficie,
+ * la mitad en las primeras 8 h desde la quemadura. El factor lo elige el médico:
+ * 2 mL (American Burn Association) o 4 mL (Parkland).
+ */
+export function calcularReposicionQuemado(
+  pesoKg: number,
+  superficiePct: number,
+  factorMl: 2 | 4,
+): { totalMl: number; primerasOchoMl: number; mlPorHoraPrimerasOcho: number; mlPorHoraSiguientes: number } {
+  exigir('pesoKg', pesoKg);
+  exigir('superficieQuemadaPct', superficiePct);
+  const total = factorMl * pesoKg * superficiePct;
+  return {
+    totalMl: Math.round(total),
+    primerasOchoMl: Math.round(total / 2),
+    mlPorHoraPrimerasOcho: Math.round(total / 2 / 8),
+    mlPorHoraSiguientes: Math.round(total / 2 / 16),
+  };
+}

@@ -145,7 +145,13 @@ describe('agrupar', () => {
 
     expect(seccion('Riñón')).toEqual(['clcr', 'fena', 'ckd-epi']);
     expect(seccion('Hígado')).toEqual(['apri', 'child-pugh', 'fib4', 'maddrey', 'meld']);
-    expect(seccion('Dosis')).toEqual(['dosis-infusion', 'infusion', 'peso-ideal', 'superficie-corporal']);
+    expect(seccion('Dosis')).toEqual([
+      'dosis-infusion',
+      'infusion',
+      'holliday-segar',
+      'peso-ideal',
+      'superficie-corporal',
+    ]);
     expect(seccion('Laboratorio')).toEqual([
       'calcio-corregido',
       'ldl',
@@ -163,8 +169,11 @@ describe('agrupar', () => {
       'has-bled',
       'heart',
       'rcri',
+      'padua',
+      'perc',
       'qtc',
       'wells',
+      'wells-tvp',
     ]);
     expect(seccion('Neurológico')).toEqual(['abcd2', 'glasgow', 'nihss']);
     expect(seccion('Cuidados críticos')).toEqual([
@@ -175,6 +184,7 @@ describe('agrupar', () => {
       'glasgow-blatchford',
       'charlson',
       'qsofa',
+      'quemados',
       'sofa',
     ]);
   });

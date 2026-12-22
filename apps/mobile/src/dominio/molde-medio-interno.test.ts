@@ -6,6 +6,10 @@ import { calcularDeficitSodioParaMolde } from './molde-deficit-sodio';
 import { calcularDosisInfusionParaMolde } from './molde-dosis-infusion';
 import { calcularFenitoinaParaMolde } from './molde-fenitoina';
 import { calcularInfusionParaMolde } from './molde-infusion';
+import { moldePadua } from './molde-padua';
+import { moldePerc } from './molde-perc';
+import { calcularQuemadosParaMolde } from './molde-quemados';
+import { moldeWellsTvp } from './molde-wells-tvp';
 
 const paciente = { edadAnios: '78', pesoKg: '58', sexo: 'F' };
 
@@ -50,5 +54,29 @@ describe('pantallas del lote A', () => {
   it('CKD-EPI cubre todos los estadios sin huecos', () => {
     const r = moldeCkdEpi().resultado;
     expect(r.tipo === 'anillo' && r.tramos.map((t) => t.hasta)).toEqual([14.9, 29.9, 44.9, 59.9, 89.9, Infinity]);
+  });
+});
+
+describe('lotes B y C', () => {
+  it('quemados: sin factor elegido no hay ningún número', () => {
+    const r = calcularQuemadosParaMolde({ pesoKg: '70', superficie: '30' }, {});
+    expect(r.total).toEqual({ valor: null, porQueNo: 'elegí el factor' });
+  });
+
+  const puntos = (m: ReturnType<typeof moldePadua>) =>
+    m.campos.map((c) => (c.tipo === 'opcion' ? c.opciones[0]!.puntos : 0));
+
+  it('los puntos de cada escala son los publicados', () => {
+    expect(puntos(moldeWellsTvp())).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, -2]);
+    expect(puntos(moldePerc())).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(puntos(moldePadua())).toEqual([3, 3, 3, 3, 2, 1, 1, 1, 1, 1, 1]);
+  });
+
+  it('los cortes: TVP probable desde 2, Padua alto desde 4, PERC negativo sólo con 0', () => {
+    const cortes = (m: ReturnType<typeof moldePadua>) =>
+      m.resultado.tipo === 'puntaje' ? m.resultado.tramos.map((t) => t.hasta) : [];
+    expect(cortes(moldeWellsTvp())).toEqual([1, 9]);
+    expect(cortes(moldePadua())).toEqual([3, 20]);
+    expect(cortes(moldePerc())).toEqual([0, 8]);
   });
 });

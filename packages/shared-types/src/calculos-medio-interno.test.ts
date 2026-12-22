@@ -5,6 +5,8 @@ import {
   calcularDeficitAgua,
   calcularDeficitSodio,
   calcularInfusion,
+  calcularMantenimiento,
+  calcularReposicionQuemado,
   calcularVelocidadPorDosis,
   corregirFenitoina,
   fraccionAguaCorporal,
@@ -72,5 +74,32 @@ describe('bordes', () => {
   it('no calcula CKD-EPI ni déficits en menores', () => {
     expect(() => calcularCkdEpi2021(0.6, 10, 'F')).toThrow();
     expect(() => calcularDeficitAgua(155, 30, 10, 'M')).toThrow();
+  });
+});
+
+describe('lote B', () => {
+  it.each([
+    [8, 800, 32],
+    [10, 1000, 40],
+    [15, 1250, 50],
+    [20, 1500, 60],
+    [25, 1600, 65],
+    [70, 2500, 110],
+  ])('mantenimiento con %i kg: %i mL/día y %i mL/h', (peso, dia, hora) => {
+    expect(calcularMantenimiento(peso)).toEqual({ mlPorDia: dia, mlPorHora421: hora });
+  });
+
+  it('quemado de 70 kg y 30 %: con 2 y con 4 mL', () => {
+    expect(calcularReposicionQuemado(70, 30, 2)).toEqual({
+      totalMl: 4200,
+      primerasOchoMl: 2100,
+      mlPorHoraPrimerasOcho: 263,
+      mlPorHoraSiguientes: 131,
+    });
+    expect(calcularReposicionQuemado(70, 30, 4)).toMatchObject({ totalMl: 8400, mlPorHoraPrimerasOcho: 525 });
+  });
+
+  it('rechaza superficie fuera de 0 – 100', () => {
+    for (const malo of [0, -5, 101]) expect(() => calcularReposicionQuemado(70, malo, 2)).toThrow();
   });
 });

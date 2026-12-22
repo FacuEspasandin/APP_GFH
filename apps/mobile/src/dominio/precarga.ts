@@ -24,7 +24,9 @@ export type CalculadoraDePaciente =
   | 'ckd-epi'
   | 'dosis-infusion'
   | 'deficit-agua'
-  | 'deficit-sodio';
+  | 'deficit-sodio'
+  | 'holliday-segar'
+  | 'quemados';
 
 /** Lo que se ofrece desde el paciente, en el orden en que se muestra. */
 export const CALCULADORAS_DE_PACIENTE: readonly {
@@ -43,6 +45,8 @@ export const CALCULADORAS_DE_PACIENTE: readonly {
   { clave: 'dosis-infusion', titulo: 'Dosis en infusión', detalle: 'mcg/kg/min a mL/h', ruta: '/herramientas/dosis-infusion' },
   { clave: 'deficit-agua', titulo: 'Déficit de agua libre', detalle: 'Hipernatremia', ruta: '/herramientas/deficit-agua' },
   { clave: 'deficit-sodio', titulo: 'Déficit de sodio', detalle: 'Hiponatremia', ruta: '/herramientas/deficit-sodio' },
+  { clave: 'holliday-segar', titulo: 'Mantenimiento (Holliday-Segar)', detalle: 'Líquidos por peso', ruta: '/herramientas/holliday-segar' },
+  { clave: 'quemados', titulo: 'Reposición en quemados', detalle: 'Primeras 24 horas', ruta: '/herramientas/quemados' },
 ];
 
 export interface DatosDelPaciente {
@@ -99,6 +103,8 @@ const CAMPOS_NUMERICOS: Partial<Record<CalculadoraDePaciente, Record<string, Cam
   'dosis-infusion': { pesoKg: 'pesoKg' },
   'deficit-agua': { pesoKg: 'pesoKg' },
   'deficit-sodio': { pesoKg: 'pesoKg' },
+  'holliday-segar': { pesoKg: 'pesoKg' },
+  quemados: { pesoKg: 'pesoKg' },
 };
 
 /** Cuáles piden la edad y el sexo como campos propios. */
