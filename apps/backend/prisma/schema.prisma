@@ -414,6 +414,8 @@ model PrincipioActivo {
   /// Plural: hay un ajuste POR VIA, no uno por farmaco. Ver AjusteRenalFarmaco.
   ajustesRenales   AjusteRenalFarmaco[]
   ajustesHepaticos AjusteHepaticoFarmaco[]
+  controles        ControlFarmaco[]
+  dosisPediatricas DosisPediatricaFarmaco[]
 
   monografia                   MonografiaFarmaco?
   productos                    ProductoComercialPrincipioActivo[]
@@ -1526,4 +1528,96 @@ model AlternativaAceptada {
   @@index([medicoId, pacienteId])
   @@index([pacienteId, paOrigenId])
   @@map("alternativa_aceptada")
+}
+
+// --- datos curados desde la monografia --------------------------------------
+//
+// Una tabla por FUNCION, no por farmaco: un farmaco sin el dato no tiene filas.
+// Cada fila lleva la frase textual de la que salio. `revisadoPor = 'PRUEBA'`
+// marca las aprobadas sin revision farmaceutica: se cargan para probar y se
+// revisan antes de produccion.
+//
+// Tabla nueva nace sin RLS: la migracion lo activa (test/rls.e2e.test.ts).
+
+enum TipoControl {
+  INR
+  NIVELES_PLASMATICOS
+  FUNCION_RENAL
+  POTASEMIA
+  NATREMIA
+  CALCEMIA
+  HEPATOGRAMA
+  TSH
+  HEMOGRAMA
+  CPK
+  ECG
+  VITAMINA_B12
+  RADIOGRAFIA_TORAX
+  OFTALMOLOGICO
+  CLINICO
+}
+
+model ControlFarmaco {
+  id                String      @id @default(uuid())
+  principioActivoId String
+  control           TipoControl
+  /// Solo si la ficha la informa.
+  frecuencia        String?
+  seccion           String
+  frase             String
+
+  estadoValidacion EstadoValidacion @default(PENDIENTE)
+  revisadoPor      String?
+  revisadoEn       DateTime?
+
+  principioActivo PrincipioActivo @relation(fields: [principioActivoId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([principioActivoId, control])
+  @@map("control_farmaco")
+}
+
+/// Sobre que se expresa la dosis de la ficha.
+enum BaseDosis {
+  MG_KG_DIA
+  MG_KG_DOSIS
+  MG_DIA
+  MG_DOSIS
+}
+
+model DosisPediatricaFarmaco {
+  id                String            @id @default(uuid())
+  principioActivoId String
+  via               ViaAdministracion @default(NO_ESPECIFICADA)
+  indicacion        String
+  base              BaseDosis
+  dosisMin          Float
+  dosisMax          Float?
+  /// Intervalo entre tomas, en horas.
+  cadaHorasMin      Int?
+  cadaHorasMax      Int?
+  /// Topes. null = la ficha no lo informa: no se inventa.
+  maximoDiaMg       Float?
+  maximoDiaMgKg     Float?
+  maximoDosisMg     Float?
+  edadMinMeses      Int?
+  edadMaxMeses      Int?
+  pesoMinKg         Float?
+  pesoMaxKg         Float?
+  seccion           String
+  frase             String
+
+  estadoValidacion EstadoValidacion @default(PENDIENTE)
+  revisadoPor      String?
+  revisadoEn       DateTime?
+
+  principioActivo PrincipioActivo @relation(fields: [principioActivoId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([principioActivoId, via, indicacion])
+  @@map("dosis_pediatrica_farmaco")
 }

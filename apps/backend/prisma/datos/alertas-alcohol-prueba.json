@@ -1,0 +1,11 @@
+[
+  { "farmaco": "Metformina", "severidad": "CONTRAINDICADO", "seccion": "precauciones", "ancla": "No debe ser utilizada en alcohólicos" },
+  { "farmaco": "Atorvastatina", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "El alcoholismo incrementa" },
+  { "farmaco": "Simvastatina", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "El alcoholismo incrementa" },
+  { "farmaco": "Rosuvastatina", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "El alcoholismo incrementa" },
+  { "farmaco": "Colchicina", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "Alcoholismo" },
+  { "farmaco": "Ibuprofeno", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "Alcoholismo" },
+  { "farmaco": "Metotrexato", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "Alcoholismo" },
+  { "farmaco": "Rifampicina", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "Alcoholismo" },
+  { "farmaco": "Paracetamol", "severidad": "PRECAUCION", "seccion": "precauciones", "ancla": "toxicidad en alcoholistas" }
+]

@@ -1,0 +1,23 @@
+[
+  { "farmaco": "Amiodarona", "indicacion": "Carga", "base": "MG_KG_DIA", "dosisMin": 5, "dosisMax": 10, "ancla": "Pediatría: dosis carga" },
+  { "farmaco": "Amiodarona", "indicacion": "Mantenimiento", "base": "MG_KG_DIA", "dosisMin": 2.5, "ancla": "Pediatría: dosis carga" },
+  { "farmaco": "Atorvastatina", "via": "ORAL", "indicacion": "Hipercolesterolemia", "base": "MG_DIA", "dosisMin": 10, "maximoDiaMg": 20, "edadMinMeses": 120, "edadMaxMeses": 215, "ancla": "Pediatría: 10-17 años" },
+  { "farmaco": "Azitromicina", "indicacion": "Primer día", "base": "MG_KG_DOSIS", "dosisMin": 5, "dosisMax": 12, "cadaHorasMin": 24, "maximoDosisMg": 500, "edadMinMeses": 6, "ancla": "Pediatría: lactantes" },
+  { "farmaco": "Azitromicina", "indicacion": "Desde el segundo día", "base": "MG_KG_DIA", "dosisMin": 5, "dosisMax": 6, "cadaHorasMin": 24, "maximoDiaMg": 250, "edadMinMeses": 6, "ancla": "Pediatría: lactantes" },
+  { "farmaco": "Claritromicina", "via": "ORAL", "indicacion": "Vía oral", "base": "MG_KG_DIA", "dosisMin": 15, "cadaHorasMin": 12, "maximoDiaMg": 1000, "ancla": "Pediatría: por V/O 15 mg/kg/día" },
+  { "farmaco": "Claritromicina", "via": "IV", "indicacion": "Vía intravenosa", "base": "MG_KG_DIA", "dosisMin": 15, "dosisMax": 30, "cadaHorasMin": 12, "maximoDiaMg": 1000, "ancla": "Pediatría: por V/O 15 mg/kg/día" },
+  { "farmaco": "Enalapril", "via": "ORAL", "indicacion": "Hipertensión arterial", "base": "MG_KG_DIA", "dosisMin": 0.08, "cadaHorasMin": 12, "cadaHorasMax": 24, "ancla": "Pediatría: por V/O, HTA" },
+  { "farmaco": "Escitalopram", "via": "ORAL", "indicacion": "General", "base": "MG_DIA", "dosisMin": 10, "dosisMax": 20, "maximoDiaMg": 20, "edadMinMeses": 144, "ancla": "Pediatría: ≥ 12 años" },
+  { "farmaco": "Fluconazol", "indicacion": "Primer día", "base": "MG_KG_DOSIS", "dosisMin": 6, "dosisMax": 12, "cadaHorasMin": 24, "maximoDiaMg": 600, "ancla": "Pediatría dosis usual" },
+  { "farmaco": "Fluconazol", "indicacion": "Desde el segundo día", "base": "MG_KG_DIA", "dosisMin": 3, "dosisMax": 12, "cadaHorasMin": 24, "maximoDiaMg": 600, "ancla": "Pediatría dosis usual" },
+  { "farmaco": "Fluoxetina", "via": "ORAL", "indicacion": "Depresión", "base": "MG_DIA", "dosisMin": 10, "dosisMax": 20, "maximoDiaMg": 20, "ancla": "Pediatría: iniciar con 10 mg/día" },
+  { "farmaco": "Fluoxetina", "via": "ORAL", "indicacion": "Trastorno obsesivo compulsivo", "base": "MG_DIA", "dosisMin": 10, "dosisMax": 60, "maximoDiaMg": 60, "ancla": "Pediatría: iniciar con 10 mg/día" },
+  { "farmaco": "Itraconazol", "via": "ORAL", "indicacion": "General", "base": "MG_KG_DOSIS", "dosisMin": 5, "cadaHorasMin": 12, "maximoDiaMg": 200, "ancla": "Pediatría dosis usual" },
+  { "farmaco": "Losartan", "via": "ORAL", "indicacion": "General", "base": "MG_KG_DIA", "dosisMin": 0.7, "dosisMax": 1.4, "cadaHorasMin": 24, "maximoDiaMg": 100, "edadMinMeses": 72, "edadMaxMeses": 203, "ancla": "Pediatría: 6-16 años" },
+  { "farmaco": "Metformina", "via": "ORAL", "indicacion": "Dosis inicial", "base": "MG_DOSIS", "dosisMin": 500, "dosisMax": 850, "cadaHorasMin": 12, "maximoDiaMg": 2000, "edadMinMeses": 120, "ancla": "Pediatría: dosis inicial" },
+  { "farmaco": "Naproxeno", "via": "ORAL", "indicacion": "General", "base": "MG_KG_DOSIS", "dosisMin": 5, "cadaHorasMin": 12, "maximoDiaMgKg": 15, "ancla": "Pediatría: Por V/O, 5 mg/kg" },
+  { "farmaco": "Rosuvastatina", "via": "ORAL", "indicacion": "Dosis inicial", "base": "MG_DIA", "dosisMin": 5, "maximoDiaMg": 20, "edadMinMeses": 120, "edadMaxMeses": 215, "ancla": "Pediatría 10 a 17 años" },
+  { "farmaco": "Sertralina", "via": "ORAL", "indicacion": "TOC, de 6 a 12 años", "base": "MG_DIA", "dosisMin": 25, "maximoDiaMg": 200, "edadMinMeses": 72, "edadMaxMeses": 155, "ancla": "Pediatría: TOC" },
+  { "farmaco": "Sertralina", "via": "ORAL", "indicacion": "TOC, desde los 13 años", "base": "MG_DIA", "dosisMin": 50, "maximoDiaMg": 200, "edadMinMeses": 156, "ancla": "Pediatría: TOC" },
+  { "farmaco": "Simvastatina", "via": "ORAL", "indicacion": "Hipercolesterolemia", "base": "MG_DIA", "dosisMin": 10, "maximoDiaMg": 40, "edadMinMeses": 120, "edadMaxMeses": 215, "ancla": "Pediatría 10 a 17 años" }
+]
