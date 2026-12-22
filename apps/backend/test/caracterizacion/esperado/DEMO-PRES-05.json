@@ -1,0 +1,82 @@
+{
+  "hallazgos": [
+    {
+      "clave": "al:87a52a84-d405-47e1-81d0-ce5521429a18:882c4c0e-8a26-412b-afd9-69f3df14457e:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 0,
+      "titulo": "Naproxeno — Embarazo",
+      "detalle": "Toxicidad demostrada en tercer trimestre: contraindicado.",
+      "prescripcionIds": [
+        "87a52a84-d405-47e1-81d0-ce5521429a18"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "882c4c0e-8a26-412b-afd9-69f3df14457e",
+      "condicionNombre": "Embarazo"
+    }
+  ],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 0,
+    "CONDICION": 1,
+    "AJUSTE_RENAL": 0,
+    "AJUSTE_HEPATICO": 0
+  },
+  "clcrMlMin": null,
+  "clcrOrigen": null,
+  "gradoKdigo": null,
+  "edadAnios": 29,
+  "condicionesEfectivasCodigos": [
+    "EMBARAZO"
+  ],
+  "avisos": [
+    {
+      "codigo": "SIN_CLCR",
+      "detalle": "Sin función renal: no se puede evaluar el ajuste de dosis."
+    },
+    {
+      "codigo": "SIN_CHILD_PUGH",
+      "detalle": "Sin estado hepático: el ajuste hepático no se puede evaluar."
+    }
+  ],
+  "interaccionesDetectadas": [],
+  "paciente": {
+    "id": "3ad1d37c-5dc9-41dd-848a-64140b219108",
+    "nombre": "Valentina",
+    "apellido": "Rojas",
+    "edadAnios": 29,
+    "sexo": "F",
+    "pesoKg": 71,
+    "alturaCm": 165,
+    "clcrMlMin": null,
+    "clcrOrigen": null,
+    "clcrMedidoAt": null,
+    "creatininaMgDl": null,
+    "gradoKdigo": null,
+    "childPughClase": null,
+    "semanaGestacion": 32,
+    "estaLactando": null
+  },
+  "prescripciones": [
+    {
+      "id": "87a52a84-d405-47e1-81d0-ce5521429a18",
+      "nombre": "Naproxeno",
+      "dosis": "500 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 0,
+      "conteoHallazgos": 1
+    },
+    {
+      "id": "d7ea5540-d1b1-4c2f-8250-83cdb8a5fa4a",
+      "nombre": "Omeprazol",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": null,
+      "conteoHallazgos": 0
+    }
+  ]
+}

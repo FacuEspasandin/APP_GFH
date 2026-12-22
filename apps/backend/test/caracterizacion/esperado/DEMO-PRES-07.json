@@ -1,0 +1,222 @@
+{
+  "hallazgos": [
+    {
+      "clave": "al:34527657-bb9a-465b-909e-322be358aaf9:e326e353-404c-4503-9c48-790a5a7f3051:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 0,
+      "titulo": "Diclofenaco — Insuficiencia cardíaca congestiva",
+      "detalle": "Contraindicado en insuficiencia cardíaca congestiva establecida (NYHA II-IV), cardiopatía isquémica o enfermedad arterial periférica/cerebrovascular.",
+      "prescripcionIds": [
+        "34527657-bb9a-465b-909e-322be358aaf9"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "e326e353-404c-4503-9c48-790a5a7f3051",
+      "condicionNombre": "Insuficiencia cardíaca congestiva"
+    },
+    {
+      "clave": "al:4e58cfb4-9173-47cc-9770-63bddcdab435:e326e353-404c-4503-9c48-790a5a7f3051:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 0,
+      "titulo": "Diltiazem — Insuficiencia cardíaca congestiva",
+      "detalle": "Contraindicado en insuficiencia cardíaca izquierda severa.",
+      "prescripcionIds": [
+        "4e58cfb4-9173-47cc-9770-63bddcdab435"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "e326e353-404c-4503-9c48-790a5a7f3051",
+      "condicionNombre": "Insuficiencia cardíaca congestiva"
+    },
+    {
+      "clave": "al:4e58cfb4-9173-47cc-9770-63bddcdab435:3707a83b-f7df-4793-9ac4-5c97d5957db0:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 4,
+      "titulo": "Diltiazem — Diabetes mellitus tipo 2",
+      "detalle": "Precaución en diabetes.",
+      "prescripcionIds": [
+        "4e58cfb4-9173-47cc-9770-63bddcdab435"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "3707a83b-f7df-4793-9ac4-5c97d5957db0",
+      "condicionNombre": "Diabetes mellitus tipo 2"
+    },
+    {
+      "clave": "al:4e58cfb4-9173-47cc-9770-63bddcdab435:cf5d9d99-df98-4617-bb58-e612c61eeef2:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 4,
+      "titulo": "Diltiazem — Adulto mayor",
+      "detalle": "Precaución en el adulto mayor.",
+      "prescripcionIds": [
+        "4e58cfb4-9173-47cc-9770-63bddcdab435"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionNombre": "Adulto mayor"
+    },
+    {
+      "clave": "al:85b55a4c-d1fa-468d-8a7a-4776266d443a:cf5d9d99-df98-4617-bb58-e612c61eeef2:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 4,
+      "titulo": "Glibenclamida — Adulto mayor",
+      "detalle": "Precaución en el adulto mayor: mayor riesgo de hipoglicemia.",
+      "prescripcionIds": [
+        "85b55a4c-d1fa-468d-8a7a-4776266d443a"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionNombre": "Adulto mayor"
+    },
+    {
+      "clave": "al:a470ac41-f9e4-4bba-8d77-774a680cca66:cf5d9d99-df98-4617-bb58-e612c61eeef2:CONDICION",
+      "categoria": "CONDICION",
+      "rango": 4,
+      "titulo": "Digoxina — Adulto mayor",
+      "detalle": "Mayor riesgo de intoxicación por disminución del volumen de distribución y aumento de la vida media.",
+      "prescripcionIds": [
+        "a470ac41-f9e4-4bba-8d77-774a680cca66"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionNombre": "Adulto mayor"
+    },
+    {
+      "clave": "ren:34527657-bb9a-465b-909e-322be358aaf9:98bbca55-1e0d-4f05-8358-d94ca3cfcda8",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Diclofenaco — 50-10 ml/min",
+      "detalle": "75-50%",
+      "prescripcionIds": [
+        "34527657-bb9a-465b-909e-322be358aaf9"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "ren:85b55a4c-d1fa-468d-8a7a-4776266d443a:b46ac0ad-06e4-4041-8cc7-47dc71185bce",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Glibenclamida — 50-10 ml/min",
+      "detalle": "Precaución. Si Ccr<30 ml/min Contraindicado",
+      "prescripcionIds": [
+        "85b55a4c-d1fa-468d-8a7a-4776266d443a"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "ren:a470ac41-f9e4-4bba-8d77-774a680cca66:33a20ff7-41aa-473f-a79b-659efb3679fc",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Digoxina — 50-10 ml/min",
+      "detalle": "75-25% o /36 h",
+      "prescripcionIds": [
+        "a470ac41-f9e4-4bba-8d77-774a680cca66"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    }
+  ],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 0,
+    "CONDICION": 6,
+    "AJUSTE_RENAL": 3,
+    "AJUSTE_HEPATICO": 0
+  },
+  "clcrMlMin": 34.9,
+  "clcrOrigen": "CALCULADO_COCKCROFT",
+  "gradoKdigo": "G3b",
+  "edadAnios": 84,
+  "condicionesEfectivasCodigos": [
+    "ICC",
+    "DM2",
+    "HTA",
+    "ADULTO_MAYOR"
+  ],
+  "avisos": [
+    {
+      "codigo": "FARMACO_LIBRE_CLCR_BAJO",
+      "detalle": "quetiapina: hay deterioro de la función renal, verificá el ajuste manualmente.",
+      "prescripcionId": "e717a5e4-6e3b-4fb9-bd05-be8d769dd8b4"
+    },
+    {
+      "codigo": "SIN_CHILD_PUGH",
+      "detalle": "Sin estado hepático: el ajuste hepático no se puede evaluar."
+    }
+  ],
+  "interaccionesDetectadas": [],
+  "paciente": {
+    "id": "04eae9f3-6ce9-4e19-99f6-a76fc25c3561",
+    "nombre": "Carmen",
+    "apellido": "Techera",
+    "edadAnios": 84,
+    "sexo": "F",
+    "pesoKg": 58,
+    "alturaCm": 152,
+    "clcrMlMin": 34.9,
+    "clcrOrigen": "CALCULADO_COCKCROFT",
+    "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+    "creatininaMgDl": 1.1,
+    "gradoKdigo": "G3b",
+    "childPughClase": null,
+    "semanaGestacion": null,
+    "estaLactando": null
+  },
+  "prescripciones": [
+    {
+      "id": "4e58cfb4-9173-47cc-9770-63bddcdab435",
+      "nombre": "Diltiazem",
+      "dosis": "60 mg",
+      "frecuencia": "cada 8 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 0,
+      "conteoHallazgos": 3
+    },
+    {
+      "id": "34527657-bb9a-465b-909e-322be358aaf9",
+      "nombre": "Diclofenaco",
+      "dosis": "50 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 0,
+      "conteoHallazgos": 2
+    },
+    {
+      "id": "a470ac41-f9e4-4bba-8d77-774a680cca66",
+      "nombre": "Digoxina",
+      "dosis": "0,125 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 2
+    },
+    {
+      "id": "85b55a4c-d1fa-468d-8a7a-4776266d443a",
+      "nombre": "Glibenclamida",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 2
+    },
+    {
+      "id": "e717a5e4-6e3b-4fb9-bd05-be8d769dd8b4",
+      "nombre": "quetiapina",
+      "dosis": "25",
+      "frecuencia": "cada 12",
+      "via": "ORAL",
+      "esFarmacoLibre": true,
+      "espina": null,
+      "conteoHallazgos": 0
+    }
+  ]
+}

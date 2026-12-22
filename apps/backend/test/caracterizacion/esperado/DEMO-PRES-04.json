@@ -1,0 +1,61 @@
+{
+  "hallazgos": [],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 0,
+    "CONDICION": 0,
+    "AJUSTE_RENAL": 0,
+    "AJUSTE_HEPATICO": 0
+  },
+  "clcrMlMin": 80.8,
+  "clcrOrigen": "CALCULADO_COCKCROFT",
+  "gradoKdigo": "G2",
+  "edadAnios": 52,
+  "condicionesEfectivasCodigos": [],
+  "avisos": [
+    {
+      "codigo": "SIN_TABLA_HEPATICA",
+      "detalle": "Clase Child-Pugh A registrada. Ninguno de los fármacos de este tratamiento tiene tabla de ajuste hepático todavía."
+    }
+  ],
+  "interaccionesDetectadas": [],
+  "paciente": {
+    "id": "12f1e0a5-0651-4aa7-a650-e53dcc8e73b3",
+    "nombre": "Lucía",
+    "apellido": "Fernández",
+    "edadAnios": 52,
+    "sexo": "F",
+    "pesoKg": 70,
+    "alturaCm": 160,
+    "clcrMlMin": 80.8,
+    "clcrOrigen": "CALCULADO_COCKCROFT",
+    "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+    "creatininaMgDl": 0.9,
+    "gradoKdigo": "G2",
+    "childPughClase": "A",
+    "semanaGestacion": null,
+    "estaLactando": null
+  },
+  "prescripciones": [
+    {
+      "id": "8a405b57-0fed-44f3-8ff3-d2992a7fe98b",
+      "nombre": "Amlodipino",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": null,
+      "conteoHallazgos": 0
+    },
+    {
+      "id": "1e55b2f7-e47d-45c8-ba52-e9c848d01b81",
+      "nombre": "Azitromicina",
+      "dosis": "500 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": null,
+      "conteoHallazgos": 0
+    }
+  ]
+}

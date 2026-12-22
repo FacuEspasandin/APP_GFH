@@ -1,0 +1,40 @@
+{
+  "hallazgos": [],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 0,
+    "CONDICION": 0,
+    "AJUSTE_RENAL": 0,
+    "AJUSTE_HEPATICO": 0
+  },
+  "clcrMlMin": 93.5,
+  "clcrOrigen": "CALCULADO_COCKCROFT",
+  "gradoKdigo": "G1",
+  "edadAnios": 41,
+  "condicionesEfectivasCodigos": [],
+  "avisos": [
+    {
+      "codigo": "SIN_TABLA_HEPATICA",
+      "detalle": "Clase Child-Pugh A registrada. Ninguno de los fármacos de este tratamiento tiene tabla de ajuste hepático todavía."
+    }
+  ],
+  "interaccionesDetectadas": [],
+  "paciente": {
+    "id": "7ced8306-caa4-4228-a432-58236956d6f0",
+    "nombre": "Marta",
+    "apellido": "Delgado",
+    "edadAnios": 41,
+    "sexo": "F",
+    "pesoKg": 64,
+    "alturaCm": 164,
+    "clcrMlMin": 93.5,
+    "clcrOrigen": "CALCULADO_COCKCROFT",
+    "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+    "creatininaMgDl": 0.8,
+    "gradoKdigo": "G1",
+    "childPughClase": "A",
+    "semanaGestacion": null,
+    "estaLactando": null
+  },
+  "prescripciones": []
+}

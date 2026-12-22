@@ -1,0 +1,137 @@
+{
+  "hallazgos": [
+    {
+      "clave": "hep:4d70c5ef-c55b-42f2-a941-d0394c770cfa:204d06a5-8b3f-4b61-9160-0d59163f238a",
+      "categoria": "AJUSTE_HEPATICO",
+      "rango": 4,
+      "titulo": "Atorvastatina — Clase B",
+      "detalle": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+      "prescripcionIds": [
+        "4d70c5ef-c55b-42f2-a941-d0394c770cfa"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "hep:fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5:86cfbe60-2b45-43dc-bbf6-b431f88107aa",
+      "categoria": "AJUSTE_HEPATICO",
+      "rango": 4,
+      "titulo": "Warfarina — Clase B",
+      "detalle": "Insuficiencia hepática leve o moderada: puede requerir dosis menores a las recomendadas; control estricto de INR.",
+      "prescripcionIds": [
+        "fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "ren:578806b2-0f1a-47b9-80ce-59e4eb3dee27:e11f01c7-bd71-4afc-a604-7cb150e4bf45",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Enalapril — 50-10 ml/min",
+      "detalle": "75 - 100%",
+      "prescripcionIds": [
+        "578806b2-0f1a-47b9-80ce-59e4eb3dee27"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "ren:9b9459ee-4c0a-4745-b7c2-47c39e62e244:33a20ff7-41aa-473f-a79b-659efb3679fc",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Digoxina — 50-10 ml/min",
+      "detalle": "75-25% o /36 h",
+      "prescripcionIds": [
+        "9b9459ee-4c0a-4745-b7c2-47c39e62e244"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    },
+    {
+      "clave": "ren:fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5:15e40f02-6418-402c-bc71-766095851e4a",
+      "categoria": "AJUSTE_RENAL",
+      "rango": 4,
+      "titulo": "Warfarina — <15 ml/min",
+      "detalle": "Precaución. Valorar riesgo trombótico vs riesgo hemorrágico",
+      "prescripcionIds": [
+        "fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false
+    }
+  ],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 0,
+    "CONDICION": 0,
+    "AJUSTE_RENAL": 3,
+    "AJUSTE_HEPATICO": 2
+  },
+  "clcrMlMin": 12,
+  "clcrOrigen": "MANUAL",
+  "gradoKdigo": "G5",
+  "edadAnios": 62,
+  "condicionesEfectivasCodigos": [],
+  "avisos": [],
+  "interaccionesDetectadas": [],
+  "paciente": {
+    "id": "f429deb6-2f44-499a-b577-324aeabd6448",
+    "nombre": "Roberto",
+    "apellido": "Silva",
+    "edadAnios": 62,
+    "sexo": "M",
+    "pesoKg": 76,
+    "alturaCm": 170,
+    "clcrMlMin": 12,
+    "clcrOrigen": "MANUAL",
+    "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+    "creatininaMgDl": 3,
+    "gradoKdigo": "G5",
+    "childPughClase": "B",
+    "semanaGestacion": null,
+    "estaLactando": null
+  },
+  "prescripciones": [
+    {
+      "id": "fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5",
+      "nombre": "Warfarina",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 2
+    },
+    {
+      "id": "4d70c5ef-c55b-42f2-a941-d0394c770cfa",
+      "nombre": "Atorvastatina",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 1
+    },
+    {
+      "id": "9b9459ee-4c0a-4745-b7c2-47c39e62e244",
+      "nombre": "Digoxina",
+      "dosis": "0,25 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 1
+    },
+    {
+      "id": "578806b2-0f1a-47b9-80ce-59e4eb3dee27",
+      "nombre": "Enalapril",
+      "dosis": "10 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 4,
+      "conteoHallazgos": 1
+    }
+  ]
+}

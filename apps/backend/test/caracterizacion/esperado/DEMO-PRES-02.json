@@ -1,0 +1,210 @@
+{
+  "hallazgos": [
+    {
+      "clave": "int:0554b655-9892-4bc0-99c0-ac279e5a913f:e3971438-346d-4ed4-8521-a5cc8babd61f:claritromicina|simvastatina",
+      "categoria": "INTERACCION",
+      "rango": 0,
+      "titulo": "Simvastatina + Claritromicina",
+      "subtitulo": "Claritromicina + Simvastatina",
+      "detalle": "El macrólido inhibe CYP3A4 y multiplica la exposición a la estatina, con riesgo de rabdomiólisis. Suspender la estatina durante el antibiótico o elegir azitromicina / pravastatina.",
+      "prescripcionIds": [
+        "0554b655-9892-4bc0-99c0-ac279e5a913f",
+        "e3971438-346d-4ed4-8521-a5cc8babd61f"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "tipoRiesgo": "MIOPATIA_RABDOMIOLISIS"
+    },
+    {
+      "clave": "int:0554b655-9892-4bc0-99c0-ac279e5a913f:e8ad4ab1-1782-4514-9647-0b4087d21750:amiodarona|simvastatina",
+      "categoria": "INTERACCION",
+      "rango": 2,
+      "titulo": "Simvastatina + Amiodarona",
+      "subtitulo": "Amiodarona + Simvastatina",
+      "detalle": "Inhibición de CYP3A4 que eleva la concentración de la estatina y el riesgo de miopatía. Considerar dosis menor o estatina no dependiente de CYP3A4.",
+      "prescripcionIds": [
+        "0554b655-9892-4bc0-99c0-ac279e5a913f",
+        "e8ad4ab1-1782-4514-9647-0b4087d21750"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "tipoRiesgo": "MIOPATIA_RABDOMIOLISIS"
+    },
+    {
+      "clave": "int:a98970e7-3322-45f9-83ed-96e9f504ac61:e3971438-346d-4ed4-8521-a5cc8babd61f:claritromicina|warfarina",
+      "categoria": "INTERACCION",
+      "rango": 2,
+      "titulo": "Warfarina + Claritromicina",
+      "subtitulo": "Claritromicina + Warfarina",
+      "detalle": "El macrólido potencia el efecto anticoagulante y eleva el INR. Controlar INR de cerca al iniciar y suspender el antibiótico.",
+      "prescripcionIds": [
+        "a98970e7-3322-45f9-83ed-96e9f504ac61",
+        "e3971438-346d-4ed4-8521-a5cc8babd61f"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "tipoRiesgo": "SANGRADO"
+    },
+    {
+      "clave": "int:a98970e7-3322-45f9-83ed-96e9f504ac61:e8ad4ab1-1782-4514-9647-0b4087d21750:amiodarona|warfarina",
+      "categoria": "INTERACCION",
+      "rango": 2,
+      "titulo": "Warfarina + Amiodarona",
+      "subtitulo": "Amiodarona + Warfarina",
+      "detalle": "La amiodarona inhibe el metabolismo del anticoagulante y eleva el INR durante semanas. Reducir dosis del anticoagulante y controlar INR.",
+      "prescripcionIds": [
+        "a98970e7-3322-45f9-83ed-96e9f504ac61",
+        "e8ad4ab1-1782-4514-9647-0b4087d21750"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "tipoRiesgo": "SANGRADO"
+    },
+    {
+      "clave": "int:e3971438-346d-4ed4-8521-a5cc8babd61f:e8ad4ab1-1782-4514-9647-0b4087d21750:amiodarona|claritromicina",
+      "categoria": "INTERACCION",
+      "rango": 2,
+      "titulo": "Claritromicina + Amiodarona",
+      "subtitulo": "Amiodarona + Claritromicina",
+      "detalle": "Efecto aditivo de prolongación del QT con riesgo de torsades de pointes. Vigilar ECG y electrolitos; evitar si es posible.",
+      "prescripcionIds": [
+        "e3971438-346d-4ed4-8521-a5cc8babd61f",
+        "e8ad4ab1-1782-4514-9647-0b4087d21750"
+      ],
+      "estadoValidacion": "PENDIENTE",
+      "mostradoPeseARechazo": false,
+      "tipoRiesgo": "QT_PROLONGADO"
+    }
+  ],
+  "espinaPorPrescripcion": {},
+  "conteoPorCategoria": {
+    "INTERACCION": 5,
+    "CONDICION": 0,
+    "AJUSTE_RENAL": 0,
+    "AJUSTE_HEPATICO": 0
+  },
+  "clcrMlMin": 93.4,
+  "clcrOrigen": "CALCULADO_COCKCROFT",
+  "gradoKdigo": "G1",
+  "edadAnios": 58,
+  "condicionesEfectivasCodigos": [
+    "FA"
+  ],
+  "avisos": [
+    {
+      "codigo": "SIN_CHILD_PUGH",
+      "detalle": "Sin estado hepático: el ajuste hepático no se puede evaluar."
+    }
+  ],
+  "interaccionesDetectadas": [
+    {
+      "prescripcionAId": "a98970e7-3322-45f9-83ed-96e9f504ac61",
+      "prescripcionBId": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+      "principioActivoAId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+      "principioActivoBId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+      "severidad": "ALTA",
+      "texto": "El macrólido potencia el efecto anticoagulante y eleva el INR. Controlar INR de cerca al iniciar y suspender el antibiótico.",
+      "parClave": "claritromicina|warfarina",
+      "tipoRiesgo": "SANGRADO"
+    },
+    {
+      "prescripcionAId": "a98970e7-3322-45f9-83ed-96e9f504ac61",
+      "prescripcionBId": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+      "principioActivoAId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+      "principioActivoBId": "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+      "severidad": "ALTA",
+      "texto": "La amiodarona inhibe el metabolismo del anticoagulante y eleva el INR durante semanas. Reducir dosis del anticoagulante y controlar INR.",
+      "parClave": "amiodarona|warfarina",
+      "tipoRiesgo": "SANGRADO"
+    },
+    {
+      "prescripcionAId": "0554b655-9892-4bc0-99c0-ac279e5a913f",
+      "prescripcionBId": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+      "principioActivoAId": "10309a46-5a19-48e3-9d13-01afdb237aae",
+      "principioActivoBId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+      "severidad": "CONTRAINDICADA",
+      "texto": "El macrólido inhibe CYP3A4 y multiplica la exposición a la estatina, con riesgo de rabdomiólisis. Suspender la estatina durante el antibiótico o elegir azitromicina / pravastatina.",
+      "parClave": "claritromicina|simvastatina",
+      "tipoRiesgo": "MIOPATIA_RABDOMIOLISIS"
+    },
+    {
+      "prescripcionAId": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+      "prescripcionBId": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+      "principioActivoAId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+      "principioActivoBId": "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+      "severidad": "ALTA",
+      "texto": "Efecto aditivo de prolongación del QT con riesgo de torsades de pointes. Vigilar ECG y electrolitos; evitar si es posible.",
+      "parClave": "amiodarona|claritromicina",
+      "tipoRiesgo": "QT_PROLONGADO"
+    },
+    {
+      "prescripcionAId": "0554b655-9892-4bc0-99c0-ac279e5a913f",
+      "prescripcionBId": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+      "principioActivoAId": "10309a46-5a19-48e3-9d13-01afdb237aae",
+      "principioActivoBId": "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+      "severidad": "ALTA",
+      "texto": "Inhibición de CYP3A4 que eleva la concentración de la estatina y el riesgo de miopatía. Considerar dosis menor o estatina no dependiente de CYP3A4.",
+      "parClave": "amiodarona|simvastatina",
+      "tipoRiesgo": "MIOPATIA_RABDOMIOLISIS"
+    }
+  ],
+  "paciente": {
+    "id": "f66248ef-25d9-4681-9abe-89829ab8d465",
+    "nombre": "Hugo",
+    "apellido": "Pereyra",
+    "edadAnios": 58,
+    "sexo": "M",
+    "pesoKg": 82,
+    "alturaCm": 175,
+    "clcrMlMin": 93.4,
+    "clcrOrigen": "CALCULADO_COCKCROFT",
+    "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+    "creatininaMgDl": 1,
+    "gradoKdigo": "G1",
+    "childPughClase": null,
+    "semanaGestacion": null,
+    "estaLactando": null
+  },
+  "prescripciones": [
+    {
+      "id": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+      "nombre": "Claritromicina",
+      "dosis": "500 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 0,
+      "conteoHallazgos": 3
+    },
+    {
+      "id": "0554b655-9892-4bc0-99c0-ac279e5a913f",
+      "nombre": "Simvastatina",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 0,
+      "conteoHallazgos": 2
+    },
+    {
+      "id": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+      "nombre": "Amiodarona",
+      "dosis": "200 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 2,
+      "conteoHallazgos": 3
+    },
+    {
+      "id": "a98970e7-3322-45f9-83ed-96e9f504ac61",
+      "nombre": "Warfarina",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "esFarmacoLibre": false,
+      "espina": 2,
+      "conteoHallazgos": 2
+    }
+  ]
+}

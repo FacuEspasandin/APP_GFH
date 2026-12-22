@@ -1,0 +1,3595 @@
+{
+ "hoy": "2026-12-22T12:00:00.000Z",
+ "casos": [
+  {
+   "nombre": "DEMO-PRES-01",
+   "contexto": {
+    "paciente": {
+     "id": "7ced8306-caa4-4228-a432-58236956d6f0",
+     "medicoId": "medico-demo",
+     "nombre": "Marta",
+     "apellido": "Delgado",
+     "fechaNacimiento": "1985-07-20T00:00:00.000Z",
+     "sexo": "F",
+     "pesoKg": 64,
+     "alturaCm": 164,
+     "creatininaMgDl": 0.8,
+     "clcrMlMin": 93.5,
+     "clcrOrigen": "CALCULADO_COCKCROFT",
+     "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+     "childPughClase": "A",
+     "childPughOrigen": "CALCULADO",
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "9aacd9b7-a069-4cda-b340-d516cadf7f50",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "8136b41b-59c4-42c9-a3c8-d2279d2636ba",
+      "nombreMostrado": "Amlodipino",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "9aacd9b7-a069-4cda-b340-d516cadf7f50",
+        "principioActivoId": "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+        "nombre": "Amlodipino",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "905482ac-a9c9-453b-9829-52c88c9c83a4",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "87d46f0e-e081-4604-9d14-588bb6ec44d0",
+      "nombreMostrado": "Omeprazol",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "905482ac-a9c9-453b-9829-52c88c9c83a4",
+        "principioActivoId": "c19f610e-682c-484f-b347-d786e553e6a0",
+        "nombre": "Omeprazol",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "7ce8a03e-14b2-46d7-a41b-3ae241727987",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "fd2e6875-89d3-4d5d-91df-be489f9b0eb2",
+      "nombreMostrado": "Sertralina",
+      "dosis": "50 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "7ce8a03e-14b2-46d7-a41b-3ae241727987",
+        "principioActivoId": "c0763726-96bc-43e5-b6ff-b982066a8045",
+        "nombre": "Sertralina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [],
+    "condicionesCargadasCodigos": [],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+       [
+        {
+         "principioActivoId": "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "5-10 mg/24h",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "b75e412b-9e44-4da5-b917-1b738a4535e9",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "b2ed9060-1318-420c-ac75-b5efd432dd7a",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "2a02bd02-e623-47a5-adc6-0071fafd003e",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "c19f610e-682c-484f-b347-d786e553e6a0",
+       [
+        {
+         "principioActivoId": "c19f610e-682c-484f-b347-d786e553e6a0",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "20 - 60 mg",
+         "metodoAjuste": "D",
+         "suplementoHd": "100%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "fc0347c1-28d8-402a-9a71-2ccc3ec63916",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "de1838a2-b578-4a88-b638-f312f45341b8",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "8238c96e-f41c-4e6e-965c-2bc61ba6ac84",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "c0763726-96bc-43e5-b6ff-b982066a8045",
+       [
+        {
+         "principioActivoId": "c0763726-96bc-43e5-b6ff-b982066a8045",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "50-200 mg/día",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "ebb77bb6-329e-4460-9b65-31539e9b304d",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "1e80f3af-4eeb-43d5-b80a-ac870c2bd392",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "b4f0c7ef-6c9a-4a3c-94a8-55a8af366881",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": []
+    },
+    "alertas": [],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-02",
+   "contexto": {
+    "paciente": {
+     "id": "f66248ef-25d9-4681-9abe-89829ab8d465",
+     "medicoId": "medico-demo",
+     "nombre": "Hugo",
+     "apellido": "Pereyra",
+     "fechaNacimiento": "1968-07-20T00:00:00.000Z",
+     "sexo": "M",
+     "pesoKg": 82,
+     "alturaCm": 175,
+     "creatininaMgDl": 1,
+     "clcrMlMin": 93.4,
+     "clcrOrigen": "CALCULADO_COCKCROFT",
+     "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+     "childPughClase": null,
+     "childPughOrigen": null,
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "a98970e7-3322-45f9-83ed-96e9f504ac61",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "dd4debf1-6e39-4eb0-994c-19bc4935a53d",
+      "nombreMostrado": "Warfarina",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "a98970e7-3322-45f9-83ed-96e9f504ac61",
+        "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+        "nombre": "Warfarina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "c5f78475-d3a7-48af-9172-f216b1170307",
+      "nombreMostrado": "Claritromicina",
+      "dosis": "500 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "e3971438-346d-4ed4-8521-a5cc8babd61f",
+        "principioActivoId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+        "nombre": "Claritromicina",
+        "gruposAlergenicosIds": [
+         "6809689d-9579-4073-8a19-284efce73478"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "0554b655-9892-4bc0-99c0-ac279e5a913f",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "9927bef4-0b7c-40c6-a3a6-acc74448c884",
+      "nombreMostrado": "Simvastatina",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "0554b655-9892-4bc0-99c0-ac279e5a913f",
+        "principioActivoId": "10309a46-5a19-48e3-9d13-01afdb237aae",
+        "nombre": "Simvastatina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "1b27966d-110b-4f74-8262-0177eb05e072",
+      "nombreMostrado": "Amiodarona",
+      "dosis": "200 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "e8ad4ab1-1782-4514-9647-0b4087d21750",
+        "principioActivoId": "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+        "nombre": "Amiodarona",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [
+     "48dafb76-1988-487f-803e-bea1ec61dd6d"
+    ],
+    "condicionesCargadasCodigos": [
+     "FA"
+    ],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+       [
+        {
+         "principioActivoId": "dd54d402-e4e7-4222-839c-5c7d84c0c422",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "100 - 400 mg/día (3 tomas). Máx. 600 mg/24h",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "2a41d211-c4a4-4d5a-acbe-f55a3a603445",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "c9adf1fc-3a82-4a1b-97d5-272f51111699",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "54847d01-d6b4-45cd-83de-02f07aa35ee7",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "10309a46-5a19-48e3-9d13-01afdb237aae",
+       [
+        {
+         "principioActivoId": "10309a46-5a19-48e3-9d13-01afdb237aae",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "10 - 20 mg/24h (Máx. 80 mg/día)",
+         "metodoAjuste": "D",
+         "suplementoHd": "50% al inicio",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "0c993d19-018e-4a1e-8dad-86b78f476146",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "90283cb6-0c7b-4137-ad80-a6071003d43e",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "03e9701a-6794-4c0c-a2c9-b36b891b54fe",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "50% al inicio",
+           "tipo": "REDUCIR_DOSIS"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "1a3ea636-4355-46ef-9017-604a4a5db82e",
+       [
+        {
+         "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "Ajustar dosis a INR 2 -3. Comprimidos de 1, 3, 5 y 10 mg.",
+         "metodoAjuste": "D",
+         "suplementoHd": "Precaución. Valorar riesgo trombótico vs riesgo hemorrágico",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "fb27d7e6-7e1e-4c15-ab61-83bb210ab917",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "db63f14e-15ac-4cd0-b210-8a4d05bdf235",
+           "orden": 1,
+           "clcrMin": 30,
+           "clcrMax": 50,
+           "rangoTexto": "50-30 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "7509ea9a-fd64-4b43-b464-35f88c2effd3",
+           "orden": 2,
+           "clcrMin": 15,
+           "clcrMax": 30,
+           "rangoTexto": "30-15 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "15e40f02-6418-402c-bc71-766095851e4a",
+           "orden": 3,
+           "clcrMin": null,
+           "clcrMax": 15,
+           "rangoTexto": "<15 ml/min",
+           "textoRecomendacion": "Precaución. Valorar riesgo trombótico vs riesgo hemorrágico",
+           "tipo": "PRECAUCION"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+       [
+        {
+         "principioActivoId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "500 mg c/12 h",
+         "metodoAjuste": "D_E_I",
+         "suplementoHd": null,
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "a020f511-805d-4335-bf78-38540457df49",
+           "orden": 0,
+           "clcrMin": 30,
+           "clcrMax": null,
+           "rangoTexto": "≥30 mL/min",
+           "textoRecomendacion": "100 %",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "50bfc541-50bd-4b80-8ada-df36f81a302e",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 29,
+           "rangoTexto": "<30 mL/min",
+           "textoRecomendacion": "Mitad de dosis, igual intervalo",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "58b0076c-bedf-4f3d-aefb-44ba8bf70ad7",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 9,
+           "rangoTexto": "<10 mL/min",
+           "textoRecomendacion": "Mitad de dosis una vez/día",
+           "tipo": "REDUCIR_DOSIS_Y_INTERVALO"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": [
+      [
+       "10309a46-5a19-48e3-9d13-01afdb237aae",
+       [
+        {
+         "principioActivoId": "10309a46-5a19-48e3-9d13-01afdb237aae",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "10-40 mg/día",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "b2b12691-1d4f-4328-9e5e-af67c24fa723",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "f03d7f2f-55e0-4897-9412-d42c0373d8c5",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "33f95565-6835-440e-b911-1007590663d9",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave o hepatopatía activa.",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "1a3ea636-4355-46ef-9017-604a4a5db82e",
+       [
+        {
+         "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "2-5 mg/día, ajustado por INR",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "ae66928d-eef6-4222-a137-44dc8f3188f7",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática leve o moderada: puede requerir dosis menores a las recomendadas; control estricto de INR.",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "86cfbe60-2b45-43dc-bbf6-b431f88107aa",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática leve o moderada: puede requerir dosis menores a las recomendadas; control estricto de INR.",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "a51052e7-04dd-4ce2-a0b7-a857bfd4be29",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave.",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+       [
+        {
+         "principioActivoId": "10e4e6ec-7e5e-4de6-bab0-e360360d069a",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "500 mg c/12 h",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "48b7f3a4-137b-4dea-9f5e-8960a4fbd846",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática: usar con precaución.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "78f251ed-9157-41b6-abb2-1c2456e36769",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática: usar con precaución.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "35c59f0b-aec2-4122-a203-1a28ebdf48ea",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave.",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "alertas": [],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-03",
+   "contexto": {
+    "paciente": {
+     "id": "f429deb6-2f44-499a-b577-324aeabd6448",
+     "medicoId": "medico-demo",
+     "nombre": "Roberto",
+     "apellido": "Silva",
+     "fechaNacimiento": "1964-07-20T00:00:00.000Z",
+     "sexo": "M",
+     "pesoKg": 76,
+     "alturaCm": 170,
+     "creatininaMgDl": 3,
+     "clcrMlMin": 27.4,
+     "clcrOrigen": "CALCULADO_COCKCROFT",
+     "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+     "childPughClase": "B",
+     "childPughOrigen": "CALCULADO",
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "578806b2-0f1a-47b9-80ce-59e4eb3dee27",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "b425886e-5f13-44e0-983d-d8d2b395f108",
+      "nombreMostrado": "Enalapril",
+      "dosis": "10 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "578806b2-0f1a-47b9-80ce-59e4eb3dee27",
+        "principioActivoId": "489cb525-6851-403b-9814-10f788362631",
+        "nombre": "Enalapril",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "9b9459ee-4c0a-4745-b7c2-47c39e62e244",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "dac16d64-114d-4dcd-a82c-041b5db97c23",
+      "nombreMostrado": "Digoxina",
+      "dosis": "0,25 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "9b9459ee-4c0a-4745-b7c2-47c39e62e244",
+        "principioActivoId": "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+        "nombre": "Digoxina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "dd4debf1-6e39-4eb0-994c-19bc4935a53d",
+      "nombreMostrado": "Warfarina",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "fb0a1a01-b9f0-442f-a90e-ed3d39e21cf5",
+        "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+        "nombre": "Warfarina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "4d70c5ef-c55b-42f2-a941-d0394c770cfa",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "4cbec73c-a25d-496a-bc3c-89b9a5f23be0",
+      "nombreMostrado": "Atorvastatina",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "4d70c5ef-c55b-42f2-a941-d0394c770cfa",
+        "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+        "nombre": "Atorvastatina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [],
+    "condicionesCargadasCodigos": [],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "39195e8b-da75-4330-9210-198baa8b6166",
+       [
+        {
+         "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "10-80 mg",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "a9b42e6a-f5f1-4ec5-a840-a84b8d33736b",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "3531e581-19ed-402e-9517-b501ae89c286",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "92285780-1c99-4faa-a08d-9f81e714df6d",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+       [
+        {
+         "principioActivoId": "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "0,25 - 0,75 mg/24h",
+         "metodoAjuste": "D_E_I",
+         "suplementoHd": "25-10% o /48 h",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "a6627360-26af-4a58-8281-88f5724ba96e",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "33a20ff7-41aa-473f-a79b-659efb3679fc",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75-25% o /36 h",
+           "tipo": "REDUCIR_DOSIS_Y_INTERVALO"
+          },
+          {
+           "id": "77de8560-adf1-48d5-a592-9c36cc8e0440",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "25-10% o /48 h",
+           "tipo": "REDUCIR_DOSIS_Y_INTERVALO"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "489cb525-6851-403b-9814-10f788362631",
+       [
+        {
+         "principioActivoId": "489cb525-6851-403b-9814-10f788362631",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "5 - 10 mg/12 h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Dosis postdiálisis",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "5ff9a7f4-7786-4a70-90f9-a782fb303970",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "e11f01c7-bd71-4afc-a604-7cb150e4bf45",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75 - 100%",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "6a9b2442-024b-4f1d-b376-aff24eb96f1f",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "50,00%",
+           "tipo": "REDUCIR_DOSIS"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "1a3ea636-4355-46ef-9017-604a4a5db82e",
+       [
+        {
+         "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "Ajustar dosis a INR 2 -3. Comprimidos de 1, 3, 5 y 10 mg.",
+         "metodoAjuste": "D",
+         "suplementoHd": "Precaución. Valorar riesgo trombótico vs riesgo hemorrágico",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "fb27d7e6-7e1e-4c15-ab61-83bb210ab917",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "db63f14e-15ac-4cd0-b210-8a4d05bdf235",
+           "orden": 1,
+           "clcrMin": 30,
+           "clcrMax": 50,
+           "rangoTexto": "50-30 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "7509ea9a-fd64-4b43-b464-35f88c2effd3",
+           "orden": 2,
+           "clcrMin": 15,
+           "clcrMax": 30,
+           "rangoTexto": "30-15 ml/min",
+           "textoRecomendacion": "Ajustar dosis a INR 2 -3",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "15e40f02-6418-402c-bc71-766095851e4a",
+           "orden": 3,
+           "clcrMin": null,
+           "clcrMax": 15,
+           "rangoTexto": "<15 ml/min",
+           "textoRecomendacion": "Precaución. Valorar riesgo trombótico vs riesgo hemorrágico",
+           "tipo": "PRECAUCION"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": [
+      [
+       "39195e8b-da75-4330-9210-198baa8b6166",
+       [
+        {
+         "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "10-80 mg/día",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "204d06a5-8b3f-4b61-9160-0d59163f238a",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "be0a5196-64ca-4bbf-8e98-4c72bac62a53",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave o hepatopatía activa.",
+           "tipo": "CONTRAINDICADO"
+          },
+          {
+           "id": "b90becc1-3601-46fd-b3ce-9fb4b3b29ebe",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "1a3ea636-4355-46ef-9017-604a4a5db82e",
+       [
+        {
+         "principioActivoId": "1a3ea636-4355-46ef-9017-604a4a5db82e",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "2-5 mg/día, ajustado por INR",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "ae66928d-eef6-4222-a137-44dc8f3188f7",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática leve o moderada: puede requerir dosis menores a las recomendadas; control estricto de INR.",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "86cfbe60-2b45-43dc-bbf6-b431f88107aa",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática leve o moderada: puede requerir dosis menores a las recomendadas; control estricto de INR.",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "a51052e7-04dd-4ce2-a0b7-a857bfd4be29",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave.",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "alertas": [],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-04",
+   "contexto": {
+    "paciente": {
+     "id": "12f1e0a5-0651-4aa7-a650-e53dcc8e73b3",
+     "medicoId": "medico-demo",
+     "nombre": "Lucía",
+     "apellido": "Fernández",
+     "fechaNacimiento": "1974-07-20T00:00:00.000Z",
+     "sexo": "F",
+     "pesoKg": 70,
+     "alturaCm": 160,
+     "creatininaMgDl": 0.9,
+     "clcrMlMin": 80.8,
+     "clcrOrigen": "CALCULADO_COCKCROFT",
+     "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+     "childPughClase": "A",
+     "childPughOrigen": "CALCULADO",
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "1e55b2f7-e47d-45c8-ba52-e9c848d01b81",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "a3cb1b51-1131-4c04-8134-0e1a8a6bf428",
+      "nombreMostrado": "Azitromicina",
+      "dosis": "500 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "1e55b2f7-e47d-45c8-ba52-e9c848d01b81",
+        "principioActivoId": "3099c231-6263-47d0-a919-ecf202420d58",
+        "nombre": "Azitromicina",
+        "gruposAlergenicosIds": [
+         "6809689d-9579-4073-8a19-284efce73478"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "8a405b57-0fed-44f3-8ff3-d2992a7fe98b",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "8136b41b-59c4-42c9-a3c8-d2279d2636ba",
+      "nombreMostrado": "Amlodipino",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "8a405b57-0fed-44f3-8ff3-d2992a7fe98b",
+        "principioActivoId": "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+        "nombre": "Amlodipino",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [],
+    "condicionesCargadasCodigos": [],
+    "alergias": [
+     {
+      "id": "731c0a32-1048-4b24-9cd9-4274dec76961",
+      "severidad": "GRAVE",
+      "principioActivoId": "00495074-9393-4a10-b809-83e6578f8809",
+      "grupoAlergenicoId": "67a107bc-dccf-489c-a836-b028a678498a"
+     },
+     {
+      "id": "77edf9f2-13ad-49a9-b622-e0ec0c4ad771",
+      "severidad": "MODERADA",
+      "principioActivoId": null,
+      "grupoAlergenicoId": "998d7027-7531-4746-b29c-9f6629bb0246"
+     }
+    ],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+       [
+        {
+         "principioActivoId": "5e18bcd5-d1bf-4bac-a519-6cf8e41f3774",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "5-10 mg/24h",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "b75e412b-9e44-4da5-b917-1b738a4535e9",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "b2ed9060-1318-420c-ac75-b5efd432dd7a",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "2a02bd02-e623-47a5-adc6-0071fafd003e",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "3099c231-6263-47d0-a919-ecf202420d58",
+       [
+        {
+         "principioActivoId": "3099c231-6263-47d0-a919-ecf202420d58",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "500 mg/24 h",
+         "metodoAjuste": "NO",
+         "suplementoHd": null,
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "bef6ac0f-4bf6-4b50-8a1d-9d019f7a5d9a",
+           "orden": 0,
+           "clcrMin": null,
+           "clcrMax": null,
+           "rangoTexto": "Cualquier Clcr",
+           "textoRecomendacion": "100 %",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": [
+      [
+       "3099c231-6263-47d0-a919-ecf202420d58",
+       [
+        {
+         "principioActivoId": "3099c231-6263-47d0-a919-ecf202420d58",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "500 mg/día",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "7101db0a-2443-4723-91df-5120c20aecee",
+           "clase": "C",
+           "textoRecomendacion": "Insuficiencia hepática severa: usar con precaución.",
+           "tipo": "PRECAUCION"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "alertas": [],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-05",
+   "contexto": {
+    "paciente": {
+     "id": "3ad1d37c-5dc9-41dd-848a-64140b219108",
+     "medicoId": "medico-demo",
+     "nombre": "Valentina",
+     "apellido": "Rojas",
+     "fechaNacimiento": "1997-07-20T00:00:00.000Z",
+     "sexo": "F",
+     "pesoKg": 71,
+     "alturaCm": 165,
+     "creatininaMgDl": null,
+     "clcrMlMin": null,
+     "clcrOrigen": null,
+     "clcrMedidoAt": null,
+     "childPughClase": null,
+     "childPughOrigen": null,
+     "semanaGestacion": 32,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "87a52a84-d405-47e1-81d0-ce5521429a18",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "7995337b-5c36-430a-aa67-f2fc58e4f540",
+      "nombreMostrado": "Naproxeno",
+      "dosis": "500 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "87a52a84-d405-47e1-81d0-ce5521429a18",
+        "principioActivoId": "e1741318-7dff-4816-b94d-f796423ea5a2",
+        "nombre": "Naproxeno",
+        "gruposAlergenicosIds": [
+         "171beb8e-08ce-410f-b6e7-af96d3ddc3eb"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "d7ea5540-d1b1-4c2f-8250-83cdb8a5fa4a",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "87d46f0e-e081-4604-9d14-588bb6ec44d0",
+      "nombreMostrado": "Omeprazol",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "d7ea5540-d1b1-4c2f-8250-83cdb8a5fa4a",
+        "principioActivoId": "c19f610e-682c-484f-b347-d786e553e6a0",
+        "nombre": "Omeprazol",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [],
+    "condicionesCargadasCodigos": [],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "e1741318-7dff-4816-b94d-f796423ea5a2",
+       [
+        {
+         "principioActivoId": "e1741318-7dff-4816-b94d-f796423ea5a2",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "550 mg/12 - 24 h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Evitar",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "719e24fa-d896-46e6-add3-7670ae473de4",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100 - 75%",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "80221e0a-996b-4982-9e7a-a06e1f2f472d",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75-50%. | Evitar con FG < 30 ml/min",
+           "tipo": "CONDICIONAL"
+          },
+          {
+           "id": "16cae6d1-5b9c-46e6-8b00-ab2c8bb12239",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "Evitar",
+           "tipo": "EVITAR"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "c19f610e-682c-484f-b347-d786e553e6a0",
+       [
+        {
+         "principioActivoId": "c19f610e-682c-484f-b347-d786e553e6a0",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "20 - 60 mg",
+         "metodoAjuste": "D",
+         "suplementoHd": "100%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "fc0347c1-28d8-402a-9a71-2ccc3ec63916",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "de1838a2-b578-4a88-b638-f312f45341b8",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "8238c96e-f41c-4e6e-965c-2bc61ba6ac84",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": []
+    },
+    "alertas": [
+     {
+      "principioActivoId": "e1741318-7dff-4816-b94d-f796423ea5a2",
+      "condicionId": "882c4c0e-8a26-412b-afd9-69f3df14457e",
+      "condicionCodigo": "EMBARAZO",
+      "condicionNombre": "Embarazo",
+      "severidad": "EVITAR",
+      "texto": "Evidencia insuficiente en el resto del embarazo. No se aconseja su uso; evaluar riesgo/beneficio.",
+      "semanaMin": null,
+      "semanaMax": 27,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "e1741318-7dff-4816-b94d-f796423ea5a2",
+      "condicionId": "882c4c0e-8a26-412b-afd9-69f3df14457e",
+      "condicionCodigo": "EMBARAZO",
+      "condicionNombre": "Embarazo",
+      "severidad": "CONTRAINDICADO",
+      "texto": "Toxicidad demostrada en tercer trimestre: contraindicado.",
+      "semanaMin": 28,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     }
+    ],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-06",
+   "contexto": {
+    "paciente": {
+     "id": "feafea99-4370-49ba-8f50-ec2fbea56238",
+     "medicoId": "medico-demo",
+     "nombre": "Tomás",
+     "apellido": "Acosta",
+     "fechaNacimiento": "1968-07-20T00:00:00.000Z",
+     "sexo": "M",
+     "pesoKg": null,
+     "alturaCm": null,
+     "creatininaMgDl": null,
+     "clcrMlMin": null,
+     "clcrOrigen": null,
+     "clcrMedidoAt": null,
+     "childPughClase": null,
+     "childPughOrigen": null,
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "28707dc4-beab-4182-893d-aa0c0f0af23f",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "b425886e-5f13-44e0-983d-d8d2b395f108",
+      "nombreMostrado": "Enalapril",
+      "dosis": "10 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "28707dc4-beab-4182-893d-aa0c0f0af23f",
+        "principioActivoId": "489cb525-6851-403b-9814-10f788362631",
+        "nombre": "Enalapril",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "8bf8c0d9-f042-4436-8d70-9f8e52900df4",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "4cbec73c-a25d-496a-bc3c-89b9a5f23be0",
+      "nombreMostrado": "Atorvastatina",
+      "dosis": "20 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "8bf8c0d9-f042-4436-8d70-9f8e52900df4",
+        "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+        "nombre": "Atorvastatina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "b585fc5a-05c0-404e-9989-bfec4b5c56be",
+      "esFarmacoLibre": true,
+      "nombreLibre": "Infusión de hierbas (sin identificar)",
+      "productoComercialId": null,
+      "nombreMostrado": "Infusión de hierbas (sin identificar)",
+      "dosis": "1 taza",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": []
+     },
+     {
+      "id": "834fdb30-c618-4989-a7f0-66d3d2f81e37",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "1b66f2c2-0c9a-4487-ad5a-79c8dd46f58e",
+      "nombreMostrado": "Atenolol",
+      "dosis": "5 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "834fdb30-c618-4989-a7f0-66d3d2f81e37",
+        "principioActivoId": "17f5568b-946a-486e-8352-d82a001d4fca",
+        "nombre": "Atenolol",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "ff9719d6-beb7-4441-943e-bbdc562b6d1a",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "4c7b72d0-84e7-4a88-a3a5-5f20c22c36e1",
+      "nombreMostrado": "Telmisartan",
+      "dosis": "40 mg",
+      "frecuencia": "diaria",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "ff9719d6-beb7-4441-943e-bbdc562b6d1a",
+        "principioActivoId": "c7721ea7-a694-4295-a07a-09f18a35d526",
+        "nombre": "Telmisartan",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     }
+    ],
+    "condicionesCargadasIds": [],
+    "condicionesCargadasCodigos": [],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "17f5568b-946a-486e-8352-d82a001d4fca",
+       [
+        {
+         "principioActivoId": "17f5568b-946a-486e-8352-d82a001d4fca",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "5 - 100 mg/24h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Dosis postdiálisis",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "54b27b66-1e1f-46e1-8bea-516aa2d02b63",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "1f03b61a-b6e7-4324-89f0-fe99d2a4f41c",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "50,00%",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "5e660b60-cad6-49d2-a9e9-75dd7b625cf0",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "25,00%",
+           "tipo": "REDUCIR_DOSIS"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "39195e8b-da75-4330-9210-198baa8b6166",
+       [
+        {
+         "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "10-80 mg",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "a9b42e6a-f5f1-4ec5-a840-a84b8d33736b",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "3531e581-19ed-402e-9517-b501ae89c286",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "92285780-1c99-4faa-a08d-9f81e714df6d",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "489cb525-6851-403b-9814-10f788362631",
+       [
+        {
+         "principioActivoId": "489cb525-6851-403b-9814-10f788362631",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "5 - 10 mg/12 h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Dosis postdiálisis",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "5ff9a7f4-7786-4a70-90f9-a782fb303970",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "e11f01c7-bd71-4afc-a604-7cb150e4bf45",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75 - 100%",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "6a9b2442-024b-4f1d-b376-aff24eb96f1f",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "50,00%",
+           "tipo": "REDUCIR_DOSIS"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "c7721ea7-a694-4295-a07a-09f18a35d526",
+       [
+        {
+         "principioActivoId": "c7721ea7-a694-4295-a07a-09f18a35d526",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "20-80 mg/24 h",
+         "metodoAjuste": "D",
+         "suplementoHd": "20 mg/24h",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "66bb485b-00dc-4d5b-8df6-628579142e12",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "04efdd99-7e3f-489c-93b6-bbd1ebb37cbc",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "20 mg/24h",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "6f06060f-9d96-42b3-909f-36fb12c049a2",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "20 mg/24h",
+           "tipo": "REDUCIR_DOSIS"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": [
+      [
+       "39195e8b-da75-4330-9210-198baa8b6166",
+       [
+        {
+         "principioActivoId": "39195e8b-da75-4330-9210-198baa8b6166",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "10-80 mg/día",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "204d06a5-8b3f-4b61-9160-0d59163f238a",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "be0a5196-64ca-4bbf-8e98-4c72bac62a53",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave o hepatopatía activa.",
+           "tipo": "CONTRAINDICADO"
+          },
+          {
+           "id": "b90becc1-3601-46fd-b3ce-9fb4b3b29ebe",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática leve-moderada: controlar transaminasas y CPK; suspender si transaminasas > 3x el valor normal o CPK > 5x.",
+           "tipo": "PRECAUCION"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "alertas": [],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  },
+  {
+   "nombre": "DEMO-PRES-07",
+   "contexto": {
+    "paciente": {
+     "id": "04eae9f3-6ce9-4e19-99f6-a76fc25c3561",
+     "medicoId": "medico-demo",
+     "nombre": "Carmen",
+     "apellido": "Techera",
+     "fechaNacimiento": "1942-07-20T00:00:00.000Z",
+     "sexo": "F",
+     "pesoKg": 58,
+     "alturaCm": 152,
+     "creatininaMgDl": 1.1,
+     "clcrMlMin": 34.9,
+     "clcrOrigen": "CALCULADO_COCKCROFT",
+     "clcrMedidoAt": "2026-11-17T15:57:59.182Z",
+     "childPughClase": null,
+     "childPughOrigen": null,
+     "semanaGestacion": null,
+     "estaLactando": null
+    },
+    "prescripciones": [
+     {
+      "id": "4e58cfb4-9173-47cc-9770-63bddcdab435",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "88214d48-78ed-4c90-a8ac-5d9d76383969",
+      "nombreMostrado": "Diltiazem",
+      "dosis": "60 mg",
+      "frecuencia": "cada 8 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "4e58cfb4-9173-47cc-9770-63bddcdab435",
+        "principioActivoId": "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+        "nombre": "Diltiazem",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "34527657-bb9a-465b-909e-322be358aaf9",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "32940800-d917-4042-bdea-7643827d87f0",
+      "nombreMostrado": "Diclofenaco",
+      "dosis": "50 mg",
+      "frecuencia": "cada 12 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "34527657-bb9a-465b-909e-322be358aaf9",
+        "principioActivoId": "153a1e93-b3c3-4553-9e6d-c675d539ab2f",
+        "nombre": "Diclofenaco",
+        "gruposAlergenicosIds": [
+         "171beb8e-08ce-410f-b6e7-af96d3ddc3eb"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "85b55a4c-d1fa-468d-8a7a-4776266d443a",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "4f33134e-9493-44df-a04b-803621b9b68a",
+      "nombreMostrado": "Glibenclamida",
+      "dosis": "5 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "85b55a4c-d1fa-468d-8a7a-4776266d443a",
+        "principioActivoId": "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+        "nombre": "Glibenclamida",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "a470ac41-f9e4-4bba-8d77-774a680cca66",
+      "esFarmacoLibre": false,
+      "nombreLibre": null,
+      "productoComercialId": "dac16d64-114d-4dcd-a82c-041b5db97c23",
+      "nombreMostrado": "Digoxina",
+      "dosis": "0,125 mg",
+      "frecuencia": "cada 24 h",
+      "via": "ORAL",
+      "componentes": [
+       {
+        "prescripcionId": "a470ac41-f9e4-4bba-8d77-774a680cca66",
+        "principioActivoId": "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+        "nombre": "Digoxina",
+        "gruposAlergenicosIds": []
+       }
+      ]
+     },
+     {
+      "id": "e717a5e4-6e3b-4fb9-bd05-be8d769dd8b4",
+      "esFarmacoLibre": true,
+      "nombreLibre": "quetiapina",
+      "productoComercialId": null,
+      "nombreMostrado": "quetiapina",
+      "dosis": "25",
+      "frecuencia": "cada 12",
+      "via": "ORAL",
+      "componentes": []
+     }
+    ],
+    "condicionesCargadasIds": [
+     "e326e353-404c-4503-9c48-790a5a7f3051",
+     "3707a83b-f7df-4793-9ac4-5c97d5957db0",
+     "5782ccfc-0d12-4f8b-9b46-1762980705b9"
+    ],
+    "condicionesCargadasCodigos": [
+     "ICC",
+     "DM2",
+     "HTA"
+    ],
+    "alergias": [],
+    "gruposAlergenicos": {
+     "__map": [
+      [
+       "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+       {
+        "id": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "codigo": "BETALACTAMICOS",
+        "nombre": "Betalactámicos",
+        "nivelCruce": "BAJO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "betalactamicos",
+         "betalactámicos",
+         "beta-lactamicos"
+        ]
+       }
+      ],
+      [
+       "998d7027-7531-4746-b29c-9f6629bb0246",
+       {
+        "id": "998d7027-7531-4746-b29c-9f6629bb0246",
+        "codigo": "SULFAS",
+        "nombre": "Sulfonamidas (sulfas)",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "sulfa",
+         "sulfas",
+         "sulfamidas",
+         "sulfonamidas",
+         "bactrim",
+         "tmp-smx"
+        ]
+       }
+      ],
+      [
+       "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+       {
+        "id": "171beb8e-08ce-410f-b6e7-af96d3ddc3eb",
+        "codigo": "AINES",
+        "nombre": "AINEs",
+        "nivelCruce": "MODERADO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aine",
+         "aines",
+         "antiinflamatorios",
+         "aspirina",
+         "ibuprofeno",
+         "diclofenac"
+        ]
+       }
+      ],
+      [
+       "fb400834-5c09-40e9-a045-f70eea4042ce",
+       {
+        "id": "fb400834-5c09-40e9-a045-f70eea4042ce",
+        "codigo": "QUINOLONAS",
+        "nombre": "Fluorquinolonas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "quinolona",
+         "quinolonas",
+         "fluorquinolonas",
+         "ciprofloxacina",
+         "ciprofloxacino"
+        ]
+       }
+      ],
+      [
+       "6809689d-9579-4073-8a19-284efce73478",
+       {
+        "id": "6809689d-9579-4073-8a19-284efce73478",
+        "codigo": "MACROLIDOS",
+        "nombre": "Macrólidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "macrolido",
+         "macrolidos",
+         "macrólidos",
+         "eritromicina",
+         "azitromicina"
+        ]
+       }
+      ],
+      [
+       "3acb6985-a8a3-4cc0-a884-1444e446672c",
+       {
+        "id": "3acb6985-a8a3-4cc0-a884-1444e446672c",
+        "codigo": "TETRACICLINAS",
+        "nombre": "Tetraciclinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "tetraciclina",
+         "tetraciclinas",
+         "doxiciclina"
+        ]
+       }
+      ],
+      [
+       "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+       {
+        "id": "c30831bd-63f5-4c77-9669-dc35bf554dbd",
+        "codigo": "AMINOGLUCOSIDOS",
+        "nombre": "Aminoglucósidos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "aminoglucosido",
+         "aminoglucosidos",
+         "gentamicina",
+         "amikacina"
+        ]
+       }
+      ],
+      [
+       "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+       {
+        "id": "8beb3a6d-c1d3-4183-aa2e-53d9d346d8a0",
+        "codigo": "ANTIEPILEPTICOS_AROMATICOS",
+        "nombre": "Antiepilépticos aromáticos",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "carbamazepina",
+         "fenitoina",
+         "fenitoína",
+         "anticonvulsivantes"
+        ]
+       }
+      ],
+      [
+       "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+       {
+        "id": "6e4138ed-a2a3-4fae-ad2b-273315fc40cb",
+        "codigo": "LATEX",
+        "nombre": "Látex",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "latex",
+         "látex",
+         "goma"
+        ]
+       }
+      ],
+      [
+       "2027f677-f28d-4087-bb45-fa79db819437",
+       {
+        "id": "2027f677-f28d-4087-bb45-fa79db819437",
+        "codigo": "CONTRASTE_YODADO",
+        "nombre": "Contraste yodado",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": null,
+        "sinonimos": [
+         "yodo",
+         "iodo",
+         "contraste",
+         "contraste yodado"
+        ]
+       }
+      ],
+      [
+       "67a107bc-dccf-489c-a836-b028a678498a",
+       {
+        "id": "67a107bc-dccf-489c-a836-b028a678498a",
+        "codigo": "PENICILINAS",
+        "nombre": "Penicilinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "penicilina",
+         "penicilinas",
+         "amoxicilina",
+         "ampicilina"
+        ]
+       }
+      ],
+      [
+       "1adb8718-4741-40d8-8692-557d577625c7",
+       {
+        "id": "1adb8718-4741-40d8-8692-557d577625c7",
+        "codigo": "CEFALOSPORINAS",
+        "nombre": "Cefalosporinas",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "cefalosporina",
+         "cefalosporinas",
+         "cefalexina",
+         "ceftriaxona"
+        ]
+       }
+      ],
+      [
+       "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+       {
+        "id": "694e41cd-1e38-458e-a407-5f96e3f8f72b",
+        "codigo": "CARBAPENEMS",
+        "nombre": "Carbapenems",
+        "nivelCruce": "ALTO",
+        "grupoPadreId": "40422bdd-f028-4501-8c1b-6645cf17f4d2",
+        "sinonimos": [
+         "carbapenem",
+         "carbapenems",
+         "meropenem",
+         "imipenem"
+        ]
+       }
+      ]
+     ]
+    },
+    "ajustesRenales": {
+     "__map": [
+      [
+       "153a1e93-b3c3-4553-9e6d-c675d539ab2f",
+       [
+        {
+         "principioActivoId": "153a1e93-b3c3-4553-9e6d-c675d539ab2f",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "50 mg/8 - 12 h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Evitar",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "79e5a20b-319f-4c74-85e9-008541e2a2f0",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "98bbca55-1e0d-4f05-8358-d94ca3cfcda8",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75-50%",
+           "tipo": "REDUCIR_DOSIS"
+          },
+          {
+           "id": "d82a2ecf-abd8-4d0c-933a-2fb2cc903249",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "Evitar",
+           "tipo": "EVITAR"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+       [
+        {
+         "principioActivoId": "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "0,25 - 0,75 mg/24h",
+         "metodoAjuste": "D_E_I",
+         "suplementoHd": "25-10% o /48 h",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "a6627360-26af-4a58-8281-88f5724ba96e",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "33a20ff7-41aa-473f-a79b-659efb3679fc",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "75-25% o /36 h",
+           "tipo": "REDUCIR_DOSIS_Y_INTERVALO"
+          },
+          {
+           "id": "77de8560-adf1-48d5-a592-9c36cc8e0440",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "25-10% o /48 h",
+           "tipo": "REDUCIR_DOSIS_Y_INTERVALO"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+       [
+        {
+         "principioActivoId": "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "90 - 180 mg/12h",
+         "metodoAjuste": "D",
+         "suplementoHd": "100,00%",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "9eed8da6-ee14-4b0d-ba92-a07b8ac94c61",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "a8aec827-92fb-4a34-b21b-622254cd3e15",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          },
+          {
+           "id": "d842105b-778b-4210-88b5-9530ec1cfeb5",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "100,00%",
+           "tipo": "SIN_AJUSTE"
+          }
+         ]
+        }
+       ]
+      ],
+      [
+       "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+       [
+        {
+         "principioActivoId": "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFrNormal": "2.5-15 mg/24h",
+         "metodoAjuste": "D",
+         "suplementoHd": "Contraindicado",
+         "requiereRevision": false,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "fbf607af-c3cb-4310-82fe-826ad0aed53b",
+           "orden": 0,
+           "clcrMin": 50,
+           "clcrMax": 100,
+           "rangoTexto": "100-50 ml/min",
+           "textoRecomendacion": "Precaución",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "b46ac0ad-06e4-4041-8cc7-47dc71185bce",
+           "orden": 1,
+           "clcrMin": 10,
+           "clcrMax": 50,
+           "rangoTexto": "50-10 ml/min",
+           "textoRecomendacion": "Precaución. Si Ccr<30 ml/min Contraindicado",
+           "tipo": "CONDICIONAL"
+          },
+          {
+           "id": "93a7ee52-31b8-4124-bdf1-276c1105e328",
+           "orden": 2,
+           "clcrMin": null,
+           "clcrMax": 10,
+           "rangoTexto": "<10 ml/min",
+           "textoRecomendacion": "Contraindicado",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "ajustesHepaticos": {
+     "__map": [
+      [
+       "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+       [
+        {
+         "principioActivoId": "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+         "viaAdministracion": "NO_ESPECIFICADA",
+         "dosisFuncionNormal": "2,5-5 mg/día",
+         "metodoAjuste": "D",
+         "requiereRevision": true,
+         "estadoValidacion": "PENDIENTE",
+         "rangos": [
+          {
+           "id": "085d08a1-deda-4e45-a490-77eaa8516460",
+           "clase": "A",
+           "textoRecomendacion": "Insuficiencia hepática: mayor riesgo de hipoglicemia, considerar antes de iniciar el tratamiento.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "3f1d7cfd-d53b-4911-a827-5eff66f16682",
+           "clase": "B",
+           "textoRecomendacion": "Insuficiencia hepática: mayor riesgo de hipoglicemia, considerar antes de iniciar el tratamiento.",
+           "tipo": "PRECAUCION"
+          },
+          {
+           "id": "1b396b2c-64d5-4ba1-9ff1-2f1e8a2ce26d",
+           "clase": "C",
+           "textoRecomendacion": "Contraindicado en insuficiencia hepática grave.",
+           "tipo": "CONTRAINDICADO"
+          }
+         ]
+        }
+       ]
+      ]
+     ]
+    },
+    "alertas": [
+     {
+      "principioActivoId": "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+      "condicionId": "3707a83b-f7df-4793-9ac4-5c97d5957db0",
+      "condicionCodigo": "DM2",
+      "condicionNombre": "Diabetes mellitus tipo 2",
+      "severidad": "PRECAUCION",
+      "texto": "Precaución en diabetes.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "153a1e93-b3c3-4553-9e6d-c675d539ab2f",
+      "condicionId": "e326e353-404c-4503-9c48-790a5a7f3051",
+      "condicionCodigo": "ICC",
+      "condicionNombre": "Insuficiencia cardíaca congestiva",
+      "severidad": "CONTRAINDICADO",
+      "texto": "Contraindicado en insuficiencia cardíaca congestiva establecida (NYHA II-IV), cardiopatía isquémica o enfermedad arterial periférica/cerebrovascular.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+      "condicionId": "e326e353-404c-4503-9c48-790a5a7f3051",
+      "condicionCodigo": "ICC",
+      "condicionNombre": "Insuficiencia cardíaca congestiva",
+      "severidad": "CONTRAINDICADO",
+      "texto": "Contraindicado en insuficiencia cardíaca izquierda severa.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "32ebdd24-4c28-4220-af1e-6e4bd10c47b6",
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionCodigo": "ADULTO_MAYOR",
+      "condicionNombre": "Adulto mayor",
+      "severidad": "PRECAUCION",
+      "texto": "Mayor riesgo de intoxicación por disminución del volumen de distribución y aumento de la vida media.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "3a517123-9d2c-4d8b-8634-76daa6f2bf68",
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionCodigo": "ADULTO_MAYOR",
+      "condicionNombre": "Adulto mayor",
+      "severidad": "PRECAUCION",
+      "texto": "Precaución en el adulto mayor: mayor riesgo de hipoglicemia.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     },
+     {
+      "principioActivoId": "d9b5f5d7-e31c-4e25-b115-3665b2a06595",
+      "condicionId": "cf5d9d99-df98-4617-bb58-e612c61eeef2",
+      "condicionCodigo": "ADULTO_MAYOR",
+      "condicionNombre": "Adulto mayor",
+      "severidad": "PRECAUCION",
+      "texto": "Precaución en el adulto mayor.",
+      "semanaMin": null,
+      "semanaMax": null,
+      "estadoValidacion": "PENDIENTE"
+     }
+    ],
+    "curaciones": {
+     "__map": []
+    },
+    "umbralAdultoMayor": 65
+   }
+  }
+ ]
+}
