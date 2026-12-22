@@ -389,6 +389,18 @@ export default function CockpitPaciente() {
               ))}
             </View>
           </Pressable>
+
+          <Pressable
+            onPress={() => abrir(`/paciente/${id}/calculadoras`)}
+            accessibilityRole="button"
+            accessibilityLabel="Calcular con los datos del paciente"
+            className="mt-4 min-h-11 flex-row items-center justify-between border-t border-line pt-3.5"
+          >
+            <Text className="font-fuerte text-eyebrow uppercase tracking-wider text-ink-suave">
+              Calculadoras
+            </Text>
+            <Icono nombre="chevron" tamano={16} color={col.tenue} />
+          </Pressable>
         </Superficie>
 
         {/* ---------- 2. Lo más grave ---------- */}

@@ -1,7 +1,8 @@
+import { useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import { moldeChildPugh } from '@/dominio/molde-child-pugh';
-import { Calculadora } from '@/ui/calculadora';
+import { CalculadoraConPaciente } from '@/ui/calculadora-paciente';
 import { EncabezadoApp } from '@/ui/encabezado-app';
 import { EncabezadoHerramienta } from '@/ui/encabezado-herramienta';
 
@@ -25,13 +26,15 @@ import { EncabezadoHerramienta } from '@/ui/encabezado-herramienta';
  * puntos que declara cada banda. No hay fórmula que correr.
  */
 export default function HerramientaHepatica() {
+  // Con paciente se muestran los valores exactos que tiene guardados; suelta, no.
+  const { pacienteId } = useLocalSearchParams<{ pacienteId?: string }>();
   return (
     <View className="flex-1 bg-paper">
       <EncabezadoApp />
       <EncabezadoHerramienta icono="higado" titulo="Child-Pugh" tono="aviso">
         Evaluación de la gravedad de la enfermedad hepática crónica.
       </EncabezadoHerramienta>
-      <Calculadora molde={moldeChildPugh(false)} />
+      <CalculadoraConPaciente clave="child-pugh" molde={moldeChildPugh(Boolean(pacienteId))} />
     </View>
   );
 }

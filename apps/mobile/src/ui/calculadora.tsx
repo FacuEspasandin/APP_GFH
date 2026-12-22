@@ -94,6 +94,9 @@ export function Calculadora({
   onCambio,
   guardar,
   extra,
+  antes,
+  trasResultado,
+  pie,
 }: {
   molde: Molde;
   calcular?: Calculo;
@@ -121,6 +124,12 @@ export function Calculadora({
    * declararlo.
    */
   extra?: ReactNode;
+  /** Arriba de los datos. La usa la versión con paciente para decir de quién son. */
+  antes?: ReactNode;
+  /** Pegado al resultado: lo que se puede hacer con él. */
+  trasResultado?: ReactNode;
+  /** Reemplaza el texto del pie cuando no se guarda nada. */
+  pie?: string;
 }) {
   const col = useColores();
   const [borrador, setBorrador] = useState<Borrador>(inicial ?? {});
@@ -204,9 +213,13 @@ export function Calculadora({
   return (
     <View className="flex-1 bg-paper">
       <ScrollView contentContainerClassName="px-margen pb-8 pt-3" keyboardShouldPersistTaps="handled">
+        {antes}
+
         {cuerpo}
 
         <Resultado molde={molde} borrador={borrador} unidades={unidades} calcular={calcular} />
+
+        {trasResultado}
 
         {/* Obligatorio en el molde: es la línea que hoy cada calculadora escribe
             a su manera o no escribe. */}
@@ -243,7 +256,7 @@ export function Calculadora({
           </View>
         ) : (
           <Text className="font-sans mt-3 px-1 text-eyebrow leading-4 text-ink-suave">
-            No se guarda nada. Al salir de la herramienta, estos valores se pierden.
+            {pie ?? 'No se guarda nada. Al salir de la herramienta, estos valores se pierden.'}
           </Text>
         )}
       </ScrollView>

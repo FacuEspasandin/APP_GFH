@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { KeyboardAvoidingView, Platform, View } from 'react-native';
 
 import { calcularPesoIdealParaMolde, moldePesoIdeal } from '@/dominio/molde-peso-ideal';
-import { Calculadora } from '@/ui/calculadora';
+import { CalculadoraConPaciente } from '@/ui/calculadora-paciente';
 import { EncabezadoApp } from '@/ui/encabezado-app';
 import { EncabezadoHerramienta } from '@/ui/encabezado-herramienta';
 
@@ -20,11 +20,11 @@ export default function PesoIdeal() {
       <Stack.Screen options={{ headerShown: false }} />
       <EncabezadoApp />
       <EncabezadoHerramienta icono="calculadora" titulo="Peso ideal">
-        Fórmula de Devine, sobre datos sueltos — no cruza el catálogo.
+        Fórmula de Devine — no cruza el catálogo.
       </EncabezadoHerramienta>
 
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Calculadora molde={molde} calcular={calcularPesoIdealParaMolde} />
+        <CalculadoraConPaciente clave="peso-ideal" molde={molde} calcular={calcularPesoIdealParaMolde} />
       </KeyboardAvoidingView>
     </View>
   );

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 
 import { calcularClcrParaMolde, moldeClcr } from '@/dominio/molde-clcr';
-import { Calculadora } from '@/ui/calculadora';
+import { CalculadoraConPaciente } from '@/ui/calculadora-paciente';
 import { EncabezadoApp } from '@/ui/encabezado-app';
 import { EncabezadoHerramienta } from '@/ui/encabezado-herramienta';
 import { Superficie } from '@/ui/superficie';
@@ -39,11 +39,11 @@ export default function CalculadoraClcr() {
       <Stack.Screen options={{ headerShown: false }} />
       <EncabezadoApp />
       <EncabezadoHerramienta icono="calculadora" titulo="Clearance de creatinina">
-        Cockcroft-Gault, sobre datos sueltos — no cruza el catálogo.
+        Cockcroft-Gault — no cruza el catálogo.
       </EncabezadoHerramienta>
 
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Calculadora
+        <CalculadoraConPaciente clave="clcr"
           molde={molde}
           calcular={calcularClcrParaMolde}
           onCambio={(b) => setBorrador(b)}

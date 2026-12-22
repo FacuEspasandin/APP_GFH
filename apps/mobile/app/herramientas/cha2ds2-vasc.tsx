@@ -2,7 +2,7 @@ import { Stack } from 'expo-router';
 import { View } from 'react-native';
 
 import { moldeCha2ds2Vasc } from '@/dominio/molde-cha2ds2-vasc';
-import { Calculadora } from '@/ui/calculadora';
+import { CalculadoraConPaciente } from '@/ui/calculadora-paciente';
 import { EncabezadoApp } from '@/ui/encabezado-app';
 import { EncabezadoHerramienta } from '@/ui/encabezado-herramienta';
 
@@ -22,10 +22,10 @@ export default function Cha2ds2Vasc() {
       <Stack.Screen options={{ headerShown: false }} />
       <EncabezadoApp />
       <EncabezadoHerramienta icono="pulso" titulo="CHA2DS2-VASc">
-        Riesgo de ACV en fibrilación auricular, sobre datos sueltos — no cruza el catálogo.
+        Riesgo de ACV en fibrilación auricular — no cruza el catálogo.
       </EncabezadoHerramienta>
 
-      <Calculadora molde={molde} />
+      <CalculadoraConPaciente clave="cha2ds2-vasc" molde={molde} />
     </View>
   );
 }

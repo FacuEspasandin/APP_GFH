@@ -76,8 +76,8 @@ for (const carpeta of CARPETAS) {
     if (esPantalla) {
       pantallas++;
       // También cuentan las pantallas armadas con piezas del kit que ya traen Superficie por dentro
-      // (las 33 herramientas sueltas son <Calculadora>).
-      if (/\bSuperficie(?:Tocable)?\b|\bCalculadora\b|\bConsulta\b|\bResultadoConsulta\b/.test(original)) pantallasConSuperficie++;
+      // (las 33 herramientas sueltas son <Calculadora> o <CalculadoraConPaciente>).
+      if (/\bSuperficie(?:Tocable)?\b|\bCalculadora(?:ConPaciente)?\b|\bGrupoOpciones\b|\bConsulta\b|\bResultadoConsulta\b/.test(original)) pantallasConSuperficie++;
     }
     const enSuperficie = /superficie\.tsx$/.test(f);
     lineas.forEach((l, i) => {
