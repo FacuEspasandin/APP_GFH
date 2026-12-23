@@ -77,3 +77,12 @@ describe('partir en oraciones', () => {
     expect(enOraciones(original).join(' ')).toBe(original);
   });
 });
+
+describe('enOraciones: unidades', () => {
+  it('corta después de «c/6 h.», que no es una inicial', () => {
+    expect(enOraciones('Iniciar c/6 h. Uso concomitante con S. Aureus.')).toEqual([
+      'Iniciar c/6 h.',
+      'Uso concomitante con S. Aureus.',
+    ]);
+  });
+});

@@ -299,6 +299,7 @@ function Navegacion() {
         {/* Cabecera propia (rediseño de Figma) — ver `EncabezadoConTitulo`. */}
         <Stack.Screen name="prescripcion/[id]" options={{ headerShown: false }} />
 
+        <Stack.Screen name="herramientas/dosis-pediatrica" options={{ headerShown: false }} />
         <Stack.Screen name="herramientas/interacciones" options={{ headerShown: false }} />
         {/* Cabecera propia (rediseño) — ver `EncabezadoApp`. */}
         <Stack.Screen name="herramientas/condicion-alergia" options={{ headerShown: false }} />

@@ -9,7 +9,7 @@
  * TypeScript no puede avisar de un campo que nadie declaró.
  */
 
-import type { TemaMencion, TipoControl } from '@gfh/shared-types';
+import type { FilaDosisPediatrica, TemaMencion, TipoControl } from '@gfh/shared-types';
 
 export interface FilaPaciente {
   id: string;
@@ -353,6 +353,20 @@ export interface DetalleSesionChat {
   sessionId: string;
   titulo: string | null;
   mensajes: MensajeSesionChat[];
+}
+
+// --- dosis pediátrica ---------------------------------------------------------
+
+export interface FarmacoPediatrico {
+  principioActivoId: string;
+  nombre: string;
+  filas: FilaDosisPediatrica[];
+}
+
+export interface DosisPediatricas {
+  /** `false` cuando el backend la tiene apagada. */
+  disponible: boolean;
+  farmacos: FarmacoPediatrico[];
 }
 
 // --- controles del paciente ---------------------------------------------------

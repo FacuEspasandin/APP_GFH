@@ -22,3 +22,4 @@ export * from './sexo';
 export * from './texto';
 export * from './vias';
 export * from './controles';
+export * from './dosis-pediatrica';

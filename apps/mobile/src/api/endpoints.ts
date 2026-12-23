@@ -15,6 +15,7 @@ import type {
   Paciente,
   Simulacion,
   Controles,
+  DosisPediatricas,
   PacienteHepatico,
   PreguntaFrecuente,
   ProblemaComun,
@@ -136,6 +137,9 @@ export const historial = <T>(
 };
 
 // --- 7. tratamiento ----------------------------------------------------------
+
+/** Las filas de dosis pediátrica que informan las fichas. */
+export const dosisPediatrica = () => api.get<DosisPediatricas>('/catalogo/dosis-pediatrica');
 
 /** Qué controlar según las fichas de lo que toma. */
 export const controles = (pacienteId: string) =>

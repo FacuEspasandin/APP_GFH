@@ -551,6 +551,16 @@ export const HERRAMIENTAS: readonly Herramienta[] = [
     busca: ['child-pugh', 'dosis', 'insuficiencia hepatica', 'cirrosis'],
   },
   {
+    clave: 'dosis-pediatrica',
+    titulo: 'Dosis pediátrica',
+    detalle: 'Por peso y edad, según la ficha del fármaco',
+    ruta: '/herramientas/dosis-pediatrica',
+    cruza: true,
+    categorias: ['dosis'],
+    icono: 'capsula',
+    busca: ['pediatria', 'ninos', 'mg/kg', 'peso'],
+  },
+  {
     clave: 'condicion-alergia',
     titulo: 'Condición y alergia',
     detalle: 'Un fármaco candidato contra condiciones y alergias',

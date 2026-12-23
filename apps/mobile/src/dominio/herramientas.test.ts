@@ -198,6 +198,7 @@ describe('agrupar', () => {
       'Ajuste hepático por fármaco',
       'Ajuste renal por fármaco',
       'Condición y alergia',
+      'Dosis pediátrica',
       'Interacción fármaco-fármaco',
     ]);
   });
@@ -241,6 +242,7 @@ describe('agrupar', () => {
       'renal',
       'ajuste-hepatico',
       'condicion-alergia',
+      'dosis-pediatrica',
       'interacciones',
     ]);
   });

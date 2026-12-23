@@ -79,9 +79,11 @@ export function seccionesDe(
  * incluyen igual: la lista es más fácil de leer completa que a medias.
  *
  * La inicial suelta cubre los nombres de género bacteriano, que en estas
- * fichas aparecen todo el tiempo: «S. aureus», «N. meningitidis».
+ * fichas aparecen todo el tiempo: «S. aureus», «N. meningitidis». Detrás de un
+ * número no es una inicial sino una unidad («c/6 h. Uso…»): ahí la oración sí
+ * termina.
  */
-const ABREVIATURA = /(?:\bvit|\binsuf|\bsínd|\bsind|\benf|\baprox|\bej|\bmáx|\bmín|\bdr|\bsr|\bsra|(?:^|\s)[a-záéíóúñ])\.$/i;
+const ABREVIATURA = /(?:\bvit|\binsuf|\bsínd|\bsind|\benf|\baprox|\bej|\bmáx|\bmín|\bdr|\bsr|\bsra|(?:^|(?<!\d)\s)[a-záéíóúñ])\.$/i;
 
 /**
  * Parte el texto de una sección en oraciones, para que se lea.

@@ -12,6 +12,7 @@ import { GoogleAuthService } from './aplicacion/auth/google-auth.service';
 import { HashService } from './aplicacion/auth/hash.service';
 import { CatalogoService } from './aplicacion/catalogo/catalogo.service';
 import { CockpitService } from './aplicacion/cockpit/cockpit.service';
+import { DosisPediatricaService } from './aplicacion/catalogo/dosis-pediatrica.service';
 import { ControlesService } from './aplicacion/controles/controles.service';
 import { FotoService } from './aplicacion/foto/foto.service';
 import { HerramientasService } from './aplicacion/herramientas/herramientas.service';
@@ -38,6 +39,7 @@ import { AyudaController } from './presentacion/ayuda.controller';
 import { ChatIaController } from './presentacion/chat-ia.controller';
 import { CockpitController } from './presentacion/cockpit.controller';
 import { ControlesController } from './presentacion/controles.controller';
+import { DosisPediatricaController } from './presentacion/dosis-pediatrica.controller';
 import { PacientesController } from './presentacion/pacientes.controller';
 import { PerfilController, RevenueCatController } from './presentacion/perfil.controller';
 import { SaludController } from './presentacion/salud.controller';
@@ -69,6 +71,7 @@ import {
     PacientesController,
     CockpitController,
     ControlesController,
+    DosisPediatricaController,
     TratamientoController,
     CatalogoController,
     HerramientasController,
@@ -86,6 +89,7 @@ import {
     AuthService,
     CockpitService,
     ControlesService,
+    DosisPediatricaService,
     AccesoService,
     PlanGuard,
     ConsentimientoGuard,

@@ -430,6 +430,11 @@ La ficha **libre**: composición, presentación, familia alergénica, y el
 sobre `alcohol` y `controles`, elegidas por una lista fija de palabras. Con
 `GFH_MENCIONES=off` llega vacía y el cockpit no marca ningún fármaco.
 
+### `GET /catalogo/dosis-pediatrica` · 🔒 · suscripción
+Las filas de dosis pediátrica aprobadas, por principio activo, con la frase de
+la ficha. La cuenta la hace la app. Con `GFH_DOSIS_PEDIATRICA=off`,
+`disponible: false`.
+
 ### `GET /catalogo/productos/:id/presentaciones`
 Otros envases/dosis del mismo producto (mismo nombre y laboratorio) — para la
 pestaña "Presentaciones" de la ficha.
