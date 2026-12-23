@@ -284,6 +284,13 @@ Cómo quedarían los hallazgos con ese cambio: `aparecen`, `desaparecen`, `sigue
 Suspende y agrega en una transacción. `409 TRATAMIENTO_CAMBIO` si las activas ya
 no son las de `base`; las mismas respuestas de alergia que el alta.
 
+### `GET /pacientes/:pacienteId/controles` · 🔒 · suscripción
+Qué controlar según las fichas de lo que toma. `controles[]` agrupa por tipo, con
+la frase textual de cada fármaco; `sinDato[]` lista lo libre y lo que no tiene
+filas aprobadas. `dePrueba: true` = aprobado sin revisión farmacéutica
+(`GFH_SOLO_DATOS_REVISADOS=on` lo oculta). Con `GFH_CONTROLES=off`,
+`disponible: false`.
+
 ### `GET /pacientes/:pacienteId/cockpit/contexto-offline` · 🔒 · suscripción
 El `ContextoCockpit` crudo (sin evaluar), para que la app lo guarde y corra el
 mismo motor localmente sin señal. No es el resultado del cockpit — eso lo

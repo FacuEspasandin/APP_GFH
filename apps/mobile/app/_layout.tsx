@@ -277,6 +277,7 @@ function Navegacion() {
         {/* Cabecera propia (rediseño) — ver `EncabezadoConTitulo`. */}
         <Stack.Screen name="paciente/[id]/calculadoras" options={{ headerShown: false }} />
         <Stack.Screen name="paciente/[id]/simular" options={{ headerShown: false }} />
+        <Stack.Screen name="paciente/[id]/controles" options={{ headerShown: false }} />
         <Stack.Screen name="paciente/[id]/embarazo-lactancia" options={{ headerShown: false }} />
         {/* Cabecera propia (rediseño de Figma) — ver `EncabezadoApp`. Quedó
             pendiente desde que se portó el contenido; recién se corrigió en

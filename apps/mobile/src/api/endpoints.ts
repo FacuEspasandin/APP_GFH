@@ -14,6 +14,7 @@ import type {
   Medico,
   Paciente,
   Simulacion,
+  Controles,
   PacienteHepatico,
   PreguntaFrecuente,
   ProblemaComun,
@@ -135,6 +136,10 @@ export const historial = <T>(
 };
 
 // --- 7. tratamiento ----------------------------------------------------------
+
+/** Qué controlar según las fichas de lo que toma. */
+export const controles = (pacienteId: string) =>
+  api.get<Controles>(`/pacientes/${pacienteId}/controles`);
 
 /** Cómo quedarían los hallazgos. No guarda nada. */
 export const simularTratamiento = (pacienteId: string, cambios: unknown) =>

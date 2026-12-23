@@ -21,3 +21,4 @@ export * from './severidad';
 export * from './sexo';
 export * from './texto';
 export * from './vias';
+export * from './controles';

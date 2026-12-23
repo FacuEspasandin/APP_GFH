@@ -391,29 +391,24 @@ export default function CockpitPaciente() {
             </View>
           </Pressable>
 
-          <Pressable
-            onPress={() => abrir(`/paciente/${id}/simular`)}
-            accessibilityRole="button"
-            accessibilityLabel="Simular cambios de tratamiento"
-            className="mt-4 min-h-11 flex-row items-center justify-between border-t border-line pt-3.5"
-          >
-            <Text className="font-fuerte text-eyebrow uppercase tracking-wider text-ink-suave">
-              Simular tratamiento
-            </Text>
-            <Icono nombre="chevron" tamano={16} color={col.tenue} />
-          </Pressable>
-
-          <Pressable
-            onPress={() => abrir(`/paciente/${id}/calculadoras`)}
-            accessibilityRole="button"
-            accessibilityLabel="Calcular con los datos del paciente"
-            className="mt-4 min-h-11 flex-row items-center justify-between border-t border-line pt-3.5"
-          >
-            <Text className="font-fuerte text-eyebrow uppercase tracking-wider text-ink-suave">
-              Calculadoras
-            </Text>
-            <Icono nombre="chevron" tamano={16} color={col.tenue} />
-          </Pressable>
+          {[
+            { ruta: 'simular', titulo: 'Simular tratamiento', accesibilidad: 'Simular cambios de tratamiento' },
+            { ruta: 'calculadoras', titulo: 'Calculadoras', accesibilidad: 'Calcular con los datos del paciente' },
+            { ruta: 'controles', titulo: 'Lista de controles', accesibilidad: 'Ver qué controlar en este paciente' },
+          ].map((a) => (
+            <Pressable
+              key={a.ruta}
+              onPress={() => abrir(`/paciente/${id}/${a.ruta}`)}
+              accessibilityRole="button"
+              accessibilityLabel={a.accesibilidad}
+              className="mt-4 min-h-11 flex-row items-center justify-between border-t border-line pt-3.5"
+            >
+              <Text className="font-fuerte text-eyebrow uppercase tracking-wider text-ink-suave">
+                {a.titulo}
+              </Text>
+              <Icono nombre="chevron" tamano={16} color={col.tenue} />
+            </Pressable>
+          ))}
         </Superficie>
 
         {/* ---------- 2. Lo más grave ---------- */}

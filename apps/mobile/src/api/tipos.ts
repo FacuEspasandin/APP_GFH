@@ -9,7 +9,7 @@
  * TypeScript no puede avisar de un campo que nadie declaró.
  */
 
-import type { TemaMencion } from '@gfh/shared-types';
+import type { TemaMencion, TipoControl } from '@gfh/shared-types';
 
 export interface FilaPaciente {
   id: string;
@@ -353,4 +353,24 @@ export interface DetalleSesionChat {
   sessionId: string;
   titulo: string | null;
   mensajes: MensajeSesionChat[];
+}
+
+// --- controles del paciente ---------------------------------------------------
+
+export interface Controles {
+  /** `false` cuando el backend la tiene apagada. */
+  disponible: boolean;
+  controles: Array<{
+    control: TipoControl;
+    farmacos: Array<{
+      prescripcionId: string;
+      nombre: string;
+      principioActivo: string;
+      frecuencia: string | null;
+      frase: string;
+      /** Aprobado para probar, sin revisión farmacéutica. */
+      dePrueba: boolean;
+    }>;
+  }>;
+  sinDato: Array<{ prescripcionId: string; nombre: string; motivo: 'LIBRE' | 'SIN_DATO' }>;
 }
